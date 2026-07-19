@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://smb6x7k2u08l"]
+
+[ext_resource type="Texture2D" uid="uid://6t0w5lw4jmwt" path="res://icon.svg" id="1_6umer"]
+[ext_resource type="PackedScene" uid="uid://dldsbw87ydarb" path="res://entities/hunter_player/hunter_player.tscn" id="1_tyerv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6umer"]
+
+[node name="DemoLevel" type="Node2D" unique_id=578283211]
+
+[node name="Background" type="Sprite2D" parent="." unique_id=562527125]
+position = Vector2(313, 167)
+scale = Vector2(6.4473457, 3.57503)
+texture = ExtResource("1_6umer")
+
+[node name="HunterPlayer" parent="." unique_id=252903619 instance=ExtResource("1_tyerv")]
+position = Vector2(310, 188)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=901022528]
+position = Vector2(634, -8)
+collision_layer = 32
+collision_mask = 46
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=2034652596]
+texture = ExtResource("1_6umer")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1412787312]
+scale = Vector2(6.098307, 6.240026)
+shape = SubResource("RectangleShape2D_6umer")

@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://b8xq8glg5px2x"]
+
+[ext_resource type="PackedScene" uid="uid://bll3cg5mogw7e" path="res://entities/objects/bushes/bush_object/bush_object.tscn" id="1_p676i"]
+
+[node name="Bush2" unique_id=1695365069 instance=ExtResource("1_p676i")]
+
+[node name="Sprite2D" parent="." index="0" unique_id=1997441709]
+position = Vector2(0, -6)
+region_rect = Rect2(98, 105, 27, 21)

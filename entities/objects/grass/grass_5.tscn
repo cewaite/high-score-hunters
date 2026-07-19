@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bmftgrq2q4whg"]
+
+[ext_resource type="Texture2D" uid="uid://c3i3f7iaticsn" path="res://assets/Nature_assets_32.png" id="1_wx1lo"]
+
+[node name="Grass5" type="Node2D" unique_id=382664067]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=908219380]
+z_index = -1
+texture = ExtResource("1_wx1lo")
+region_enabled = true
+region_rect = Rect2(101, 455, 17, 19)

@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://kb6qjivlt1ud"]
+
+[ext_resource type="Script" uid="uid://durqq5qxuv4v7" path="res://globals/game_manager/game_manager.gd" id="1_e8pdb"]
+[ext_resource type="PackedScene" uid="uid://smb6x7k2u08l" path="res://scenes/demo_level/demo_level.tscn" id="2_ctu20"]
+
+[node name="GameManager" type="Node" unique_id=535168214]
+script = ExtResource("1_e8pdb")
+
+[node name="DemoLevel" parent="." unique_id=578283211 instance=ExtResource("2_ctu20")]

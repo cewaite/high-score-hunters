@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://bll3cg5mogw7e"]
+
+[ext_resource type="Script" uid="uid://1de4663og8kg" path="res://entities/objects/bushes/bush_object/bush_object.gd" id="1_gw5bu"]
+[ext_resource type="Texture2D" uid="uid://c3i3f7iaticsn" path="res://assets/Nature_assets_32.png" id="1_tgt74"]
+
+[node name="BushObject" type="Node2D" unique_id=1695365069]
+script = ExtResource("1_gw5bu")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1997441709]
+position = Vector2(0, -4)
+texture = ExtResource("1_tgt74")
+region_enabled = true
+region_rect = Rect2(98, 77, 28, 17)

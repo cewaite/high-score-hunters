@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://dv4613dta6aux"]
+
+[ext_resource type="Texture2D" uid="uid://c3i3f7iaticsn" path="res://assets/Nature_assets_32.png" id="1_06st5"]
+
+[node name="Flower1" type="Node2D" unique_id=1398298483]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1679762216]
+position = Vector2(-3, -8)
+texture = ExtResource("1_06st5")
+region_enabled = true
+region_rect = Rect2(143, 392, 12, 20)

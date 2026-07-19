@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dajemsq8egbe0"]
+
+[ext_resource type="Texture2D" uid="uid://c3i3f7iaticsn" path="res://assets/Nature_assets_32.png" id="1_ng4a0"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_b8poq"]
+radius = 9.0
+height = 138.0
+
+[node name="LargeRock" type="StaticBody2D" unique_id=1488308284]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=591479383]
+position = Vector2(0, -17)
+texture = ExtResource("1_ng4a0")
+region_enabled = true
+region_rect = Rect2(173, 319, 142, 64)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=723671324]
+position = Vector2(0, 5)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_b8poq")

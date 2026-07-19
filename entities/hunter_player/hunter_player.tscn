@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://dldsbw87ydarb"]
+
+[ext_resource type="Script" uid="uid://bb85vrol3mj0o" path="res://entities/hunter_player/hunter_player.gd" id="1_48hw6"]
+[ext_resource type="Texture2D" uid="uid://cuqc22yiqcl0w" path="res://assets/temp_player/E/player_E_1.png" id="1_edvyg"]
+[ext_resource type="Script" uid="uid://l7vjdg68em8q" path="res://prefabs/components/gun_component.gd" id="4_q5hoy"]
+[ext_resource type="Script" uid="uid://b85c0p1eu1w6e" path="res://prefabs/components/sprint_component.gd" id="5_xlabh"]
+[ext_resource type="PackedScene" uid="uid://h2kfva1m6a8x" path="res://prefabs/gun/gun.tscn" id="6_spe4g"]
+[ext_resource type="Script" uid="uid://dxjxkfeitlvlr" path="res://entities/hunter_player/player_camera.gd" id="8_yigj4"]
+[ext_resource type="Script" uid="uid://bm4of1ns8ghbl" path="res://prefabs/components/movement_component.gd" id="26_04wo0"]
+[ext_resource type="Script" uid="uid://bta2xyal6l54p" path="res://prefabs/components/player_input_component.gd" id="27_n7pib"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0vjgl"]
+radius = 2.0
+height = 6.0
+
+[node name="HunterPlayer" type="CharacterBody2D" unique_id=252903619 node_paths=PackedStringArray("player_input", "move_comp", "sprint_comp", "gun_comp", "camera")]
+collision_layer = 3
+collision_mask = 62
+script = ExtResource("1_48hw6")
+player_input = NodePath("Components/PlayerInputComponent")
+move_comp = NodePath("Components/MovementComponent")
+sprint_comp = NodePath("Components/SprintComponent")
+gun_comp = NodePath("Components/GunComponent")
+camera = NodePath("PlayerCamera")
+
+[node name="Components" type="Node" parent="." unique_id=344383371]
+
+[node name="PlayerInputComponent" type="Node" parent="Components" unique_id=1358922666]
+script = ExtResource("27_n7pib")
+metadata/_custom_type_script = "uid://bta2xyal6l54p"
+
+[node name="MovementComponent" type="Node" parent="Components" unique_id=381919520 node_paths=PackedStringArray("parent")]
+script = ExtResource("26_04wo0")
+parent = NodePath("../..")
+metadata/_custom_type_script = "uid://bm4of1ns8ghbl"
+
+[node name="SprintComponent" type="Node" parent="Components" unique_id=1823395616 node_paths=PackedStringArray("parent")]
+script = ExtResource("5_xlabh")
+parent = NodePath("../..")
+
+[node name="GunComponent" type="Node" parent="Components" unique_id=1156729132 node_paths=PackedStringArray("gun", "gun_pivot")]
+script = ExtResource("4_q5hoy")
+gun = NodePath("../../Gun")
+gun_pivot = NodePath("../../GunPivot")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=254413019]
+position = Vector2(0, -8)
+texture = ExtResource("1_edvyg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1382958061]
+position = Vector2(0, -2)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_0vjgl")
+
+[node name="Gun" parent="." unique_id=1719242307 instance=ExtResource("6_spe4g")]
+position = Vector2(0, -5)
+gun_hold_distance = 3.0
+
+[node name="GunPivot" type="Marker2D" parent="." unique_id=620920321]
+position = Vector2(0, -5)
+
+[node name="PlayerCamera" type="Camera2D" parent="." unique_id=1968065963 node_paths=PackedStringArray("player")]
+script = ExtResource("8_yigj4")
+player = NodePath("..")
