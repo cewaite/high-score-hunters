@@ -8,6 +8,7 @@
 script = ExtResource("1_8kxoa")
 BULLET = ExtResource("2_6j24n")
 sprite = NodePath("Sprite2D")
+gun_hold_distance = 1.0
 muzzle_marker = NodePath("MuzzleMarker")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=994075814]

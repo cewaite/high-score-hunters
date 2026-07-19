@@ -14,6 +14,7 @@ radius = 2.0
 height = 6.0
 
 [node name="HunterPlayer" type="CharacterBody2D" unique_id=252903619 node_paths=PackedStringArray("player_input", "move_comp", "sprint_comp", "gun_comp", "camera")]
+y_sort_enabled = true
 collision_layer = 3
 collision_mask = 62
 script = ExtResource("1_48hw6")
@@ -54,7 +55,6 @@ shape = SubResource("CapsuleShape2D_0vjgl")
 
 [node name="Gun" parent="." unique_id=1719242307 instance=ExtResource("6_spe4g")]
 position = Vector2(0, -5)
-gun_hold_distance = 3.0
 
 [node name="GunPivot" type="Marker2D" parent="." unique_id=620920321]
 position = Vector2(0, -5)

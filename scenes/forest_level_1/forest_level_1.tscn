@@ -1,0 +1,1229 @@
+[gd_scene format=3 uid="uid://chngwqicloe73"]
+
+[ext_resource type="Script" uid="uid://blehcnoynshbt" path="res://addons/scatter2d/src/scatter2d.gd" id="1_dtpcq"]
+[ext_resource type="Script" uid="uid://xn7w5wbnwdme" path="res://addons/scatter2d/src/stack/modifier_stack.gd" id="2_uytde"]
+[ext_resource type="Script" uid="uid://1wbh6o12u2v4" path="res://addons/scatter2d/src/shapes/shape_box.gd" id="3_trbb8"]
+[ext_resource type="Script" uid="uid://mvkmr4qqe3h0" path="res://addons/scatter2d/src/modifiers/modifier_base.gd" id="3_wxchi"]
+[ext_resource type="Script" uid="uid://hyqvvrgfx6j5" path="res://addons/scatter2d/src/modifiers/mod_create_inside_poisson.gd" id="4_1rqmo"]
+[ext_resource type="Script" uid="uid://h0re0ckmxr17" path="res://addons/scatter2d/src/scatter_shape.gd" id="5_n0ce7"]
+[ext_resource type="Script" uid="uid://8wl6weshukhx" path="res://addons/scatter2d/src/scatter_item.gd" id="7_3eqhl"]
+[ext_resource type="PackedScene" uid="uid://dldsbw87ydarb" path="res://entities/hunter_player/hunter_player.tscn" id="8_dtpcq"]
+[ext_resource type="Script" uid="uid://be38uo81cr7xh" path="res://addons/scatter2d/src/shapes/shape_circle.gd" id="9_uytde"]
+[ext_resource type="Script" uid="uid://dud2pkt70o4ui" path="res://addons/scatter2d/src/modifiers/mod_create_inside_random.gd" id="10_wxchi"]
+
+[sub_resource type="Resource" id="Resource_dtpcq"]
+script = ExtResource("4_1rqmo")
+radius = 100.0
+reference_frame = 1
+
+[sub_resource type="Resource" id="Resource_uytde"]
+script = ExtResource("2_uytde")
+stack = Array[ExtResource("3_wxchi")]([SubResource("Resource_dtpcq")])
+
+[sub_resource type="Resource" id="Resource_wxchi"]
+script = ExtResource("3_trbb8")
+size = Vector2(3800, 2800)
+metadata/_custom_type_script = "uid://1wbh6o12u2v4"
+
+[sub_resource type="Resource" id="Resource_3eqhl"]
+script = ExtResource("9_uytde")
+radius = 200.0
+metadata/_custom_type_script = "uid://be38uo81cr7xh"
+
+[sub_resource type="Resource" id="Resource_aelso"]
+script = ExtResource("9_uytde")
+radius = 120.0
+metadata/_custom_type_script = "uid://be38uo81cr7xh"
+
+[sub_resource type="Resource" id="Resource_n0ce7"]
+script = ExtResource("10_wxchi")
+amount = 500
+reference_frame = 1
+
+[sub_resource type="Resource" id="Resource_qbm8m"]
+script = ExtResource("2_uytde")
+stack = Array[ExtResource("3_wxchi")]([SubResource("Resource_n0ce7")])
+
+[sub_resource type="Resource" id="Resource_bi0jh"]
+script = ExtResource("9_uytde")
+radius = 100.0
+metadata/_custom_type_script = "uid://be38uo81cr7xh"
+
+[sub_resource type="Resource" id="Resource_ewbo8"]
+script = ExtResource("10_wxchi")
+amount = 500
+reference_frame = 1
+
+[sub_resource type="Resource" id="Resource_y2o0r"]
+script = ExtResource("2_uytde")
+stack = Array[ExtResource("3_wxchi")]([SubResource("Resource_ewbo8")])
+
+[sub_resource type="Resource" id="Resource_m83f4"]
+script = ExtResource("10_wxchi")
+amount = 3000
+reference_frame = 1
+
+[sub_resource type="Resource" id="Resource_d3itx"]
+script = ExtResource("2_uytde")
+stack = Array[ExtResource("3_wxchi")]([SubResource("Resource_m83f4")])
+
+[sub_resource type="Resource" id="Resource_nwmho"]
+script = ExtResource("10_wxchi")
+amount = 300
+reference_frame = 1
+
+[sub_resource type="Resource" id="Resource_l643m"]
+script = ExtResource("2_uytde")
+stack = Array[ExtResource("3_wxchi")]([SubResource("Resource_nwmho")])
+
+[sub_resource type="Resource" id="Resource_iys8y"]
+script = ExtResource("4_1rqmo")
+radius = 50.0
+reference_frame = 1
+
+[sub_resource type="Resource" id="Resource_llfgv"]
+script = ExtResource("2_uytde")
+stack = Array[ExtResource("3_wxchi")]([SubResource("Resource_iys8y")])
+
+[sub_resource type="Resource" id="Resource_eyfnq"]
+script = ExtResource("10_wxchi")
+amount = 300
+reference_frame = 1
+
+[sub_resource type="Resource" id="Resource_2hoer"]
+script = ExtResource("2_uytde")
+stack = Array[ExtResource("3_wxchi")]([SubResource("Resource_eyfnq")])
+
+[sub_resource type="Resource" id="Resource_48hji"]
+script = ExtResource("4_1rqmo")
+radius = 50.0
+reference_frame = 1
+
+[sub_resource type="Resource" id="Resource_e22hb"]
+script = ExtResource("2_uytde")
+stack = Array[ExtResource("3_wxchi")]([SubResource("Resource_48hji")])
+
+[sub_resource type="Resource" id="Resource_l2pjj"]
+script = ExtResource("10_wxchi")
+amount = 300
+reference_frame = 1
+
+[sub_resource type="Resource" id="Resource_rhfbv"]
+script = ExtResource("2_uytde")
+stack = Array[ExtResource("3_wxchi")]([SubResource("Resource_l2pjj")])
+
+[sub_resource type="Resource" id="Resource_5432y"]
+script = ExtResource("4_1rqmo")
+radius = 50.0
+reference_frame = 1
+
+[sub_resource type="Resource" id="Resource_7cf0u"]
+script = ExtResource("2_uytde")
+stack = Array[ExtResource("3_wxchi")]([SubResource("Resource_5432y")])
+
+[sub_resource type="Resource" id="Resource_1u3kx"]
+script = ExtResource("10_wxchi")
+amount = 300
+reference_frame = 1
+
+[sub_resource type="Resource" id="Resource_6qw0k"]
+script = ExtResource("2_uytde")
+stack = Array[ExtResource("3_wxchi")]([SubResource("Resource_1u3kx")])
+
+[sub_resource type="Resource" id="Resource_p2auv"]
+script = ExtResource("4_1rqmo")
+radius = 50.0
+reference_frame = 1
+
+[sub_resource type="Resource" id="Resource_gte2d"]
+script = ExtResource("2_uytde")
+stack = Array[ExtResource("3_wxchi")]([SubResource("Resource_p2auv")])
+
+[sub_resource type="Resource" id="Resource_b43n6"]
+script = ExtResource("10_wxchi")
+amount = 300
+reference_frame = 1
+
+[sub_resource type="Resource" id="Resource_rodum"]
+script = ExtResource("2_uytde")
+stack = Array[ExtResource("3_wxchi")]([SubResource("Resource_b43n6")])
+
+[sub_resource type="Resource" id="Resource_swxu0"]
+script = ExtResource("4_1rqmo")
+radius = 50.0
+reference_frame = 1
+
+[sub_resource type="Resource" id="Resource_vc7b8"]
+script = ExtResource("2_uytde")
+stack = Array[ExtResource("3_wxchi")]([SubResource("Resource_swxu0")])
+
+[sub_resource type="Resource" id="Resource_sy3a2"]
+script = ExtResource("10_wxchi")
+amount = 300
+reference_frame = 1
+
+[sub_resource type="Resource" id="Resource_e0c0e"]
+script = ExtResource("2_uytde")
+stack = Array[ExtResource("3_wxchi")]([SubResource("Resource_sy3a2")])
+
+[sub_resource type="Resource" id="Resource_g82v4"]
+script = ExtResource("4_1rqmo")
+radius = 50.0
+reference_frame = 1
+
+[sub_resource type="Resource" id="Resource_2d8fl"]
+script = ExtResource("2_uytde")
+stack = Array[ExtResource("3_wxchi")]([SubResource("Resource_g82v4")])
+
+[sub_resource type="Resource" id="Resource_brwhw"]
+script = ExtResource("10_wxchi")
+amount = 300
+reference_frame = 1
+
+[sub_resource type="Resource" id="Resource_hwg7w"]
+script = ExtResource("2_uytde")
+stack = Array[ExtResource("3_wxchi")]([SubResource("Resource_brwhw")])
+
+[sub_resource type="Resource" id="Resource_42m4i"]
+script = ExtResource("4_1rqmo")
+radius = 50.0
+reference_frame = 1
+
+[sub_resource type="Resource" id="Resource_rwfof"]
+script = ExtResource("2_uytde")
+stack = Array[ExtResource("3_wxchi")]([SubResource("Resource_42m4i")])
+
+[sub_resource type="Resource" id="Resource_brk3k"]
+script = ExtResource("10_wxchi")
+amount = 300
+reference_frame = 1
+
+[sub_resource type="Resource" id="Resource_qse0v"]
+script = ExtResource("2_uytde")
+stack = Array[ExtResource("3_wxchi")]([SubResource("Resource_brk3k")])
+
+[sub_resource type="Resource" id="Resource_p5w18"]
+script = ExtResource("4_1rqmo")
+radius = 50.0
+reference_frame = 1
+
+[sub_resource type="Resource" id="Resource_tjbd7"]
+script = ExtResource("2_uytde")
+stack = Array[ExtResource("3_wxchi")]([SubResource("Resource_p5w18")])
+
+[sub_resource type="Resource" id="Resource_c6ijb"]
+script = ExtResource("10_wxchi")
+amount = 300
+reference_frame = 1
+
+[sub_resource type="Resource" id="Resource_m15h5"]
+script = ExtResource("2_uytde")
+stack = Array[ExtResource("3_wxchi")]([SubResource("Resource_c6ijb")])
+
+[sub_resource type="Resource" id="Resource_ju5aw"]
+script = ExtResource("4_1rqmo")
+radius = 50.0
+reference_frame = 1
+
+[sub_resource type="Resource" id="Resource_5qbk5"]
+script = ExtResource("2_uytde")
+stack = Array[ExtResource("3_wxchi")]([SubResource("Resource_ju5aw")])
+
+[sub_resource type="Resource" id="Resource_pcb3l"]
+script = ExtResource("10_wxchi")
+amount = 300
+reference_frame = 1
+
+[sub_resource type="Resource" id="Resource_8petx"]
+script = ExtResource("2_uytde")
+stack = Array[ExtResource("3_wxchi")]([SubResource("Resource_pcb3l")])
+
+[sub_resource type="Resource" id="Resource_7jf1v"]
+script = ExtResource("4_1rqmo")
+radius = 50.0
+reference_frame = 1
+
+[sub_resource type="Resource" id="Resource_37yai"]
+script = ExtResource("2_uytde")
+stack = Array[ExtResource("3_wxchi")]([SubResource("Resource_7jf1v")])
+
+[node name="ForestLevel1" type="Node2D" unique_id=1142864095]
+y_sort_enabled = true
+position = Vector2(0, 4)
+
+[node name="BackgroundColorRect" type="ColorRect" parent="." unique_id=1455197005]
+z_index = -5
+offset_right = 4000.0
+offset_bottom = 3000.0
+mouse_filter = 1
+color = Color(0.33030212, 0.42681435, 0.20967513, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="HunterPlayer" parent="." unique_id=252903619 instance=ExtResource("8_dtpcq")]
+position = Vector2(1962, 1459)
+
+[node name="TreeScatter2D" type="Node2D" parent="." unique_id=673833459]
+script = ExtResource("1_dtpcq")
+global_seed = 1
+modifier_stack = SubResource("Resource_uytde")
+
+[node name="ScatterItem1" type="Node2D" parent="TreeScatter2D" unique_id=2114892540]
+script = ExtResource("7_3eqhl")
+path = "uid://ck2gjb7ug8p6k"
+
+[node name="ScatterItem2" type="Node2D" parent="TreeScatter2D" unique_id=774709113]
+script = ExtResource("7_3eqhl")
+source_ignore_position = false
+source_ignore_rotation = false
+source_ignore_scale = false
+path = "uid://dypwesvudy3e0"
+
+[node name="ScatterItem3" type="Node2D" parent="TreeScatter2D" unique_id=1203722434]
+script = ExtResource("7_3eqhl")
+source_ignore_position = false
+source_ignore_rotation = false
+source_ignore_scale = false
+path = "uid://dwgm5jntk0f8f"
+
+[node name="ScatterItem4" type="Node2D" parent="TreeScatter2D" unique_id=1369665815]
+script = ExtResource("7_3eqhl")
+source_ignore_position = false
+source_ignore_rotation = false
+source_ignore_scale = false
+path = "uid://c5b3ae6kcotx5"
+
+[node name="ScatterItem5" type="Node2D" parent="TreeScatter2D" unique_id=423073085]
+script = ExtResource("7_3eqhl")
+source_ignore_position = false
+source_ignore_rotation = false
+source_ignore_scale = false
+path = "uid://c38mrmsaca2ac"
+
+[node name="ScatterItem6" type="Node2D" parent="TreeScatter2D" unique_id=205711574]
+script = ExtResource("7_3eqhl")
+source_ignore_position = false
+source_ignore_rotation = false
+source_ignore_scale = false
+path = "uid://deimmpf2468rg"
+
+[node name="ScatterItem7" type="Node2D" parent="TreeScatter2D" unique_id=1732748653]
+script = ExtResource("7_3eqhl")
+source_ignore_position = false
+source_ignore_rotation = false
+source_ignore_scale = false
+path = "uid://bvinbyc2enve2"
+
+[node name="ScatterItem8" type="Node2D" parent="TreeScatter2D" unique_id=540067040]
+script = ExtResource("7_3eqhl")
+source_ignore_position = false
+source_ignore_rotation = false
+source_ignore_scale = false
+path = "uid://d01ah86s8paav"
+
+[node name="MapScatterShape" type="Node2D" parent="TreeScatter2D" unique_id=1897343243]
+position = Vector2(2000, 1500)
+script = ExtResource("5_n0ce7")
+shape = SubResource("Resource_wxchi")
+
+[node name="ScatterShape_center_neg" type="Node2D" parent="TreeScatter2D" unique_id=164767832]
+y_sort_enabled = true
+position = Vector2(2000, 1500)
+script = ExtResource("5_n0ce7")
+negative = true
+shape = SubResource("Resource_3eqhl")
+
+[node name="Clearing1ScatterShape_neg" type="Node2D" parent="TreeScatter2D" unique_id=41343317]
+position = Vector2(1452, 1395)
+script = ExtResource("5_n0ce7")
+negative = true
+shape = SubResource("Resource_aelso")
+
+[node name="Clearing2ScatterShape_neg" type="Node2D" parent="TreeScatter2D" unique_id=2126369663]
+position = Vector2(3025, 1129)
+script = ExtResource("5_n0ce7")
+negative = true
+shape = SubResource("Resource_aelso")
+
+[node name="Clearing3ScatterShape_neg" type="Node2D" parent="TreeScatter2D" unique_id=925855896]
+position = Vector2(1834, 868)
+script = ExtResource("5_n0ce7")
+negative = true
+shape = SubResource("Resource_aelso")
+
+[node name="Clearing4ScatterShape_neg" type="Node2D" parent="TreeScatter2D" unique_id=1562956410]
+position = Vector2(3202, 2275)
+script = ExtResource("5_n0ce7")
+negative = true
+shape = SubResource("Resource_aelso")
+
+[node name="Clearing5ScatterShape_neg" type="Node2D" parent="TreeScatter2D" unique_id=913036566]
+position = Vector2(2158, 2044)
+script = ExtResource("5_n0ce7")
+negative = true
+shape = SubResource("Resource_aelso")
+
+[node name="Clearing6ScatterShape_neg" type="Node2D" parent="TreeScatter2D" unique_id=1518553765]
+position = Vector2(728, 2422)
+script = ExtResource("5_n0ce7")
+negative = true
+shape = SubResource("Resource_aelso")
+
+[node name="Clearing7ScatterShape_neg" type="Node2D" parent="TreeScatter2D" unique_id=575627207]
+position = Vector2(724, 2415)
+script = ExtResource("5_n0ce7")
+negative = true
+shape = SubResource("Resource_aelso")
+
+[node name="Clearing9ScatterShape_neg" type="Node2D" parent="TreeScatter2D" unique_id=1478397993]
+position = Vector2(537, 382)
+script = ExtResource("5_n0ce7")
+negative = true
+shape = SubResource("Resource_aelso")
+
+[node name="Clearing10ScatterShape_neg" type="Node2D" parent="TreeScatter2D" unique_id=1679047492]
+position = Vector2(3617, 265)
+script = ExtResource("5_n0ce7")
+negative = true
+shape = SubResource("Resource_aelso")
+
+[node name="RockScatter2D" type="Node2D" parent="." unique_id=535293510]
+script = ExtResource("1_dtpcq")
+global_seed = 2
+modifier_stack = SubResource("Resource_qbm8m")
+
+[node name="ScatterItem1" type="Node2D" parent="RockScatter2D" unique_id=616886852]
+script = ExtResource("7_3eqhl")
+path = "uid://co62eswrvyrqe"
+
+[node name="ScatterItem2" type="Node2D" parent="RockScatter2D" unique_id=837270159]
+script = ExtResource("7_3eqhl")
+source_ignore_position = false
+source_ignore_rotation = false
+source_ignore_scale = false
+path = "uid://byks2j3ifqolj"
+
+[node name="MapScatterShape" type="Node2D" parent="RockScatter2D" unique_id=1791394285]
+position = Vector2(2000, 1500)
+script = ExtResource("5_n0ce7")
+shape = SubResource("Resource_wxchi")
+
+[node name="ScatterShape_center_neg" type="Node2D" parent="RockScatter2D" unique_id=1744175966]
+y_sort_enabled = true
+position = Vector2(2000, 1500)
+script = ExtResource("5_n0ce7")
+negative = true
+shape = SubResource("Resource_bi0jh")
+
+[node name="Clearing1ScatterShape_neg" type="Node2D" parent="RockScatter2D" unique_id=1293735095]
+position = Vector2(1452, 1395)
+script = ExtResource("5_n0ce7")
+negative = true
+shape = SubResource("Resource_aelso")
+
+[node name="Clearing2ScatterShape_neg" type="Node2D" parent="RockScatter2D" unique_id=805915519]
+position = Vector2(3025, 1129)
+script = ExtResource("5_n0ce7")
+negative = true
+shape = SubResource("Resource_aelso")
+
+[node name="Clearing3ScatterShape_neg" type="Node2D" parent="RockScatter2D" unique_id=739411727]
+position = Vector2(1834, 868)
+script = ExtResource("5_n0ce7")
+negative = true
+shape = SubResource("Resource_aelso")
+
+[node name="Clearing4ScatterShape_neg" type="Node2D" parent="RockScatter2D" unique_id=640334829]
+position = Vector2(3202, 2275)
+script = ExtResource("5_n0ce7")
+negative = true
+shape = SubResource("Resource_aelso")
+
+[node name="Clearing5ScatterShape_neg" type="Node2D" parent="RockScatter2D" unique_id=784127384]
+position = Vector2(2158, 2044)
+script = ExtResource("5_n0ce7")
+negative = true
+shape = SubResource("Resource_aelso")
+
+[node name="Clearing6ScatterShape_neg" type="Node2D" parent="RockScatter2D" unique_id=1818245663]
+position = Vector2(728, 2422)
+script = ExtResource("5_n0ce7")
+negative = true
+shape = SubResource("Resource_aelso")
+
+[node name="Clearing7ScatterShape_neg" type="Node2D" parent="RockScatter2D" unique_id=613888431]
+position = Vector2(724, 2415)
+script = ExtResource("5_n0ce7")
+negative = true
+shape = SubResource("Resource_aelso")
+
+[node name="Clearing9ScatterShape_neg" type="Node2D" parent="RockScatter2D" unique_id=1412758688]
+position = Vector2(537, 382)
+script = ExtResource("5_n0ce7")
+negative = true
+shape = SubResource("Resource_aelso")
+
+[node name="Clearing10ScatterShape_neg" type="Node2D" parent="RockScatter2D" unique_id=1602751472]
+position = Vector2(3617, 265)
+script = ExtResource("5_n0ce7")
+negative = true
+shape = SubResource("Resource_aelso")
+
+[node name="BushScatter2D" type="Node2D" parent="." unique_id=1835103800]
+script = ExtResource("1_dtpcq")
+global_seed = 3
+modifier_stack = SubResource("Resource_y2o0r")
+
+[node name="ScatterItem1" type="Node2D" parent="BushScatter2D" unique_id=348620787]
+script = ExtResource("7_3eqhl")
+path = "uid://dgs4wdtw88voe"
+
+[node name="ScatterItem2" type="Node2D" parent="BushScatter2D" unique_id=1303597868]
+script = ExtResource("7_3eqhl")
+source_ignore_position = false
+source_ignore_rotation = false
+source_ignore_scale = false
+path = "uid://b8xq8glg5px2x"
+
+[node name="ScatterItem3" type="Node2D" parent="BushScatter2D" unique_id=728457875]
+script = ExtResource("7_3eqhl")
+source_ignore_position = false
+source_ignore_rotation = false
+source_ignore_scale = false
+path = "uid://mxnq0dfeiua3"
+
+[node name="MapScatterShape" type="Node2D" parent="BushScatter2D" unique_id=1987269768]
+position = Vector2(2000, 1500)
+script = ExtResource("5_n0ce7")
+shape = SubResource("Resource_wxchi")
+
+[node name="ScatterShape_center_neg" type="Node2D" parent="BushScatter2D" unique_id=556601291]
+y_sort_enabled = true
+position = Vector2(2000, 1500)
+script = ExtResource("5_n0ce7")
+negative = true
+shape = SubResource("Resource_bi0jh")
+
+[node name="Clearing1ScatterShape_neg" type="Node2D" parent="BushScatter2D" unique_id=1162797849]
+position = Vector2(1452, 1395)
+script = ExtResource("5_n0ce7")
+negative = true
+shape = SubResource("Resource_aelso")
+
+[node name="Clearing2ScatterShape_neg" type="Node2D" parent="BushScatter2D" unique_id=71287599]
+position = Vector2(3025, 1129)
+script = ExtResource("5_n0ce7")
+negative = true
+shape = SubResource("Resource_aelso")
+
+[node name="Clearing3ScatterShape_neg" type="Node2D" parent="BushScatter2D" unique_id=592594408]
+position = Vector2(1834, 868)
+script = ExtResource("5_n0ce7")
+negative = true
+shape = SubResource("Resource_aelso")
+
+[node name="Clearing4ScatterShape_neg" type="Node2D" parent="BushScatter2D" unique_id=2082508224]
+position = Vector2(3202, 2275)
+script = ExtResource("5_n0ce7")
+negative = true
+shape = SubResource("Resource_aelso")
+
+[node name="Clearing5ScatterShape_neg" type="Node2D" parent="BushScatter2D" unique_id=2084967876]
+position = Vector2(2158, 2044)
+script = ExtResource("5_n0ce7")
+negative = true
+shape = SubResource("Resource_aelso")
+
+[node name="Clearing6ScatterShape_neg" type="Node2D" parent="BushScatter2D" unique_id=1432285577]
+position = Vector2(728, 2422)
+script = ExtResource("5_n0ce7")
+negative = true
+shape = SubResource("Resource_aelso")
+
+[node name="Clearing7ScatterShape_neg" type="Node2D" parent="BushScatter2D" unique_id=1679208798]
+position = Vector2(724, 2415)
+script = ExtResource("5_n0ce7")
+negative = true
+shape = SubResource("Resource_aelso")
+
+[node name="Clearing9ScatterShape_neg" type="Node2D" parent="BushScatter2D" unique_id=1910631702]
+position = Vector2(537, 382)
+script = ExtResource("5_n0ce7")
+negative = true
+shape = SubResource("Resource_aelso")
+
+[node name="Clearing10ScatterShape_neg" type="Node2D" parent="BushScatter2D" unique_id=258725679]
+position = Vector2(3617, 265)
+script = ExtResource("5_n0ce7")
+negative = true
+shape = SubResource("Resource_aelso")
+
+[node name="VegitationScatter2D" type="Node2D" parent="." unique_id=2015572812]
+script = ExtResource("1_dtpcq")
+global_seed = 4
+modifier_stack = SubResource("Resource_d3itx")
+
+[node name="MapScatterShape" type="Node2D" parent="VegitationScatter2D" unique_id=1061173001]
+position = Vector2(2000, 1500)
+script = ExtResource("5_n0ce7")
+shape = SubResource("Resource_wxchi")
+
+[node name="ScatterItem1" type="Node2D" parent="VegitationScatter2D" unique_id=909717813]
+script = ExtResource("7_3eqhl")
+path = "uid://bcv7bgkl7nf5p"
+
+[node name="ScatterItem2" type="Node2D" parent="VegitationScatter2D" unique_id=1358076983]
+script = ExtResource("7_3eqhl")
+path = "uid://o2t6a5ced4l"
+
+[node name="ScatterItem3" type="Node2D" parent="VegitationScatter2D" unique_id=570683544]
+script = ExtResource("7_3eqhl")
+path = "uid://bler2lyd77cti"
+
+[node name="ScatterItem4" type="Node2D" parent="VegitationScatter2D" unique_id=211803394]
+script = ExtResource("7_3eqhl")
+path = "uid://b2r2s0nmn6jg4"
+
+[node name="ScatterItem5" type="Node2D" parent="VegitationScatter2D" unique_id=2007716546]
+script = ExtResource("7_3eqhl")
+path = "uid://bmftgrq2q4whg"
+
+[node name="ScatterItem6" type="Node2D" parent="VegitationScatter2D" unique_id=618064546]
+script = ExtResource("7_3eqhl")
+path = "uid://dv4613dta6aux"
+
+[node name="ScatterItem7" type="Node2D" parent="VegitationScatter2D" unique_id=665879758]
+script = ExtResource("7_3eqhl")
+path = "uid://dun0rquwb6dgl"
+
+[node name="ScatterItem8" type="Node2D" parent="VegitationScatter2D" unique_id=673197866]
+script = ExtResource("7_3eqhl")
+path = "uid://ywdohuc3m51t"
+
+[node name="ScatterItem9" type="Node2D" parent="VegitationScatter2D" unique_id=1460197260]
+script = ExtResource("7_3eqhl")
+path = "uid://bsxwpe6uka274"
+
+[node name="Clearing1ScatterShape_neg" type="Node2D" parent="VegitationScatter2D" unique_id=1144271161]
+position = Vector2(1452, 1395)
+script = ExtResource("5_n0ce7")
+negative = true
+shape = SubResource("Resource_aelso")
+
+[node name="Clearing2ScatterShape_neg" type="Node2D" parent="VegitationScatter2D" unique_id=515273616]
+position = Vector2(3025, 1129)
+script = ExtResource("5_n0ce7")
+negative = true
+shape = SubResource("Resource_aelso")
+
+[node name="Clearing3ScatterShape_neg" type="Node2D" parent="VegitationScatter2D" unique_id=575372626]
+position = Vector2(1834, 868)
+script = ExtResource("5_n0ce7")
+negative = true
+shape = SubResource("Resource_aelso")
+
+[node name="Clearing4ScatterShape_neg" type="Node2D" parent="VegitationScatter2D" unique_id=710229093]
+position = Vector2(3202, 2275)
+script = ExtResource("5_n0ce7")
+negative = true
+shape = SubResource("Resource_aelso")
+
+[node name="Clearing5ScatterShape_neg" type="Node2D" parent="VegitationScatter2D" unique_id=146546768]
+position = Vector2(2158, 2044)
+script = ExtResource("5_n0ce7")
+negative = true
+shape = SubResource("Resource_aelso")
+
+[node name="Clearing6ScatterShape_neg" type="Node2D" parent="VegitationScatter2D" unique_id=1959331017]
+position = Vector2(728, 2422)
+script = ExtResource("5_n0ce7")
+negative = true
+shape = SubResource("Resource_aelso")
+
+[node name="Clearing7ScatterShape_neg" type="Node2D" parent="VegitationScatter2D" unique_id=828153640]
+position = Vector2(724, 2415)
+script = ExtResource("5_n0ce7")
+negative = true
+shape = SubResource("Resource_aelso")
+
+[node name="Clearing9ScatterShape_neg" type="Node2D" parent="VegitationScatter2D" unique_id=1431110205]
+position = Vector2(537, 382)
+script = ExtResource("5_n0ce7")
+negative = true
+shape = SubResource("Resource_aelso")
+
+[node name="Clearing10ScatterShape_neg" type="Node2D" parent="VegitationScatter2D" unique_id=1988057185]
+position = Vector2(3617, 265)
+script = ExtResource("5_n0ce7")
+negative = true
+shape = SubResource("Resource_aelso")
+
+[node name="Clearing" type="Node2D" parent="." unique_id=1626379712]
+
+[node name="ClearingVegScatter2D" type="Node2D" parent="Clearing" unique_id=397674754]
+script = ExtResource("1_dtpcq")
+global_seed = 5
+modifier_stack = SubResource("Resource_l643m")
+
+[node name="ScatterItem1" type="Node2D" parent="Clearing/ClearingVegScatter2D" unique_id=493609324]
+script = ExtResource("7_3eqhl")
+path = "uid://bcv7bgkl7nf5p"
+
+[node name="ScatterItem2" type="Node2D" parent="Clearing/ClearingVegScatter2D" unique_id=1689553769]
+script = ExtResource("7_3eqhl")
+path = "uid://o2t6a5ced4l"
+
+[node name="ScatterItem3" type="Node2D" parent="Clearing/ClearingVegScatter2D" unique_id=822950703]
+script = ExtResource("7_3eqhl")
+path = "uid://bler2lyd77cti"
+
+[node name="ScatterItem4" type="Node2D" parent="Clearing/ClearingVegScatter2D" unique_id=1376236074]
+script = ExtResource("7_3eqhl")
+path = "uid://b2r2s0nmn6jg4"
+
+[node name="ScatterItem5" type="Node2D" parent="Clearing/ClearingVegScatter2D" unique_id=114017965]
+script = ExtResource("7_3eqhl")
+path = "uid://bmftgrq2q4whg"
+
+[node name="ScatterItem6" type="Node2D" parent="Clearing/ClearingVegScatter2D" unique_id=1457218732]
+script = ExtResource("7_3eqhl")
+path = "uid://dv4613dta6aux"
+
+[node name="ScatterItem7" type="Node2D" parent="Clearing/ClearingVegScatter2D" unique_id=1574246033]
+script = ExtResource("7_3eqhl")
+path = "uid://dun0rquwb6dgl"
+
+[node name="ScatterItem8" type="Node2D" parent="Clearing/ClearingVegScatter2D" unique_id=827714027]
+script = ExtResource("7_3eqhl")
+path = "uid://ywdohuc3m51t"
+
+[node name="Clearing1ScatterShape" type="Node2D" parent="Clearing/ClearingVegScatter2D" unique_id=32782135]
+position = Vector2(1452, 1395)
+script = ExtResource("5_n0ce7")
+shape = SubResource("Resource_aelso")
+
+[node name="ClearingBushScatter2D" type="Node2D" parent="Clearing" unique_id=1964147235]
+script = ExtResource("1_dtpcq")
+global_seed = 6
+modifier_stack = SubResource("Resource_llfgv")
+
+[node name="ScatterItem1" type="Node2D" parent="Clearing/ClearingBushScatter2D" unique_id=1868950489]
+script = ExtResource("7_3eqhl")
+path = "uid://dgs4wdtw88voe"
+
+[node name="Clearing1ScatterShape" type="Node2D" parent="Clearing/ClearingBushScatter2D" unique_id=2073671817]
+position = Vector2(1452, 1395)
+script = ExtResource("5_n0ce7")
+shape = SubResource("Resource_aelso")
+
+[node name="Clearing2" type="Node2D" parent="." unique_id=286477556]
+position = Vector2(3025, 1128)
+
+[node name="ClearingVegScatter2D" type="Node2D" parent="Clearing2" unique_id=2084909369]
+script = ExtResource("1_dtpcq")
+global_seed = 7
+modifier_stack = SubResource("Resource_2hoer")
+
+[node name="ScatterItem1" type="Node2D" parent="Clearing2/ClearingVegScatter2D" unique_id=890820747]
+script = ExtResource("7_3eqhl")
+path = "uid://bcv7bgkl7nf5p"
+
+[node name="ScatterItem2" type="Node2D" parent="Clearing2/ClearingVegScatter2D" unique_id=181606196]
+script = ExtResource("7_3eqhl")
+path = "uid://o2t6a5ced4l"
+
+[node name="ScatterItem3" type="Node2D" parent="Clearing2/ClearingVegScatter2D" unique_id=711577486]
+script = ExtResource("7_3eqhl")
+path = "uid://bler2lyd77cti"
+
+[node name="ScatterItem4" type="Node2D" parent="Clearing2/ClearingVegScatter2D" unique_id=1974343223]
+script = ExtResource("7_3eqhl")
+path = "uid://b2r2s0nmn6jg4"
+
+[node name="ScatterItem5" type="Node2D" parent="Clearing2/ClearingVegScatter2D" unique_id=1935587616]
+script = ExtResource("7_3eqhl")
+path = "uid://bmftgrq2q4whg"
+
+[node name="ScatterItem6" type="Node2D" parent="Clearing2/ClearingVegScatter2D" unique_id=586939284]
+script = ExtResource("7_3eqhl")
+path = "uid://dv4613dta6aux"
+
+[node name="ScatterItem7" type="Node2D" parent="Clearing2/ClearingVegScatter2D" unique_id=780248636]
+script = ExtResource("7_3eqhl")
+path = "uid://dun0rquwb6dgl"
+
+[node name="ScatterItem8" type="Node2D" parent="Clearing2/ClearingVegScatter2D" unique_id=373179617]
+script = ExtResource("7_3eqhl")
+path = "uid://ywdohuc3m51t"
+
+[node name="Clearing2ScatterShape" type="Node2D" parent="Clearing2/ClearingVegScatter2D" unique_id=1436253481]
+script = ExtResource("5_n0ce7")
+shape = SubResource("Resource_aelso")
+
+[node name="ClearingBushScatter2D" type="Node2D" parent="Clearing2" unique_id=589860870]
+script = ExtResource("1_dtpcq")
+global_seed = 8
+modifier_stack = SubResource("Resource_e22hb")
+
+[node name="ScatterItem1" type="Node2D" parent="Clearing2/ClearingBushScatter2D" unique_id=1393795587]
+script = ExtResource("7_3eqhl")
+path = "uid://dgs4wdtw88voe"
+
+[node name="Clearing2ScatterShape" type="Node2D" parent="Clearing2/ClearingBushScatter2D" unique_id=1501608800]
+script = ExtResource("5_n0ce7")
+shape = SubResource("Resource_aelso")
+
+[node name="Clearing3" type="Node2D" parent="." unique_id=1218572544]
+position = Vector2(1834, 874)
+
+[node name="ClearingVegScatter2D" type="Node2D" parent="Clearing3" unique_id=1649971670]
+script = ExtResource("1_dtpcq")
+global_seed = 9
+modifier_stack = SubResource("Resource_rhfbv")
+
+[node name="ScatterItem1" type="Node2D" parent="Clearing3/ClearingVegScatter2D" unique_id=1709230117]
+script = ExtResource("7_3eqhl")
+path = "uid://bcv7bgkl7nf5p"
+
+[node name="ScatterItem2" type="Node2D" parent="Clearing3/ClearingVegScatter2D" unique_id=211613295]
+script = ExtResource("7_3eqhl")
+path = "uid://o2t6a5ced4l"
+
+[node name="ScatterItem3" type="Node2D" parent="Clearing3/ClearingVegScatter2D" unique_id=744909087]
+script = ExtResource("7_3eqhl")
+path = "uid://bler2lyd77cti"
+
+[node name="ScatterItem4" type="Node2D" parent="Clearing3/ClearingVegScatter2D" unique_id=58707214]
+script = ExtResource("7_3eqhl")
+path = "uid://b2r2s0nmn6jg4"
+
+[node name="ScatterItem5" type="Node2D" parent="Clearing3/ClearingVegScatter2D" unique_id=584464251]
+script = ExtResource("7_3eqhl")
+path = "uid://bmftgrq2q4whg"
+
+[node name="ScatterItem6" type="Node2D" parent="Clearing3/ClearingVegScatter2D" unique_id=627866233]
+script = ExtResource("7_3eqhl")
+path = "uid://dv4613dta6aux"
+
+[node name="ScatterItem7" type="Node2D" parent="Clearing3/ClearingVegScatter2D" unique_id=315594781]
+script = ExtResource("7_3eqhl")
+path = "uid://dun0rquwb6dgl"
+
+[node name="ScatterItem8" type="Node2D" parent="Clearing3/ClearingVegScatter2D" unique_id=1155899171]
+script = ExtResource("7_3eqhl")
+path = "uid://ywdohuc3m51t"
+
+[node name="Clearing2ScatterShape" type="Node2D" parent="Clearing3/ClearingVegScatter2D" unique_id=1406206028]
+script = ExtResource("5_n0ce7")
+shape = SubResource("Resource_aelso")
+
+[node name="ClearingBushScatter2D" type="Node2D" parent="Clearing3" unique_id=2079888050]
+script = ExtResource("1_dtpcq")
+global_seed = 10
+modifier_stack = SubResource("Resource_7cf0u")
+
+[node name="ScatterItem1" type="Node2D" parent="Clearing3/ClearingBushScatter2D" unique_id=1141756588]
+script = ExtResource("7_3eqhl")
+path = "uid://dgs4wdtw88voe"
+
+[node name="Clearing2ScatterShape" type="Node2D" parent="Clearing3/ClearingBushScatter2D" unique_id=391466504]
+script = ExtResource("5_n0ce7")
+shape = SubResource("Resource_aelso")
+
+[node name="Clearing4" type="Node2D" parent="." unique_id=1575480982]
+position = Vector2(3201, 2282)
+
+[node name="ClearingVegScatter2D" type="Node2D" parent="Clearing4" unique_id=2012003468]
+script = ExtResource("1_dtpcq")
+global_seed = 11
+modifier_stack = SubResource("Resource_6qw0k")
+
+[node name="ScatterItem1" type="Node2D" parent="Clearing4/ClearingVegScatter2D" unique_id=191587131]
+script = ExtResource("7_3eqhl")
+path = "uid://bcv7bgkl7nf5p"
+
+[node name="ScatterItem2" type="Node2D" parent="Clearing4/ClearingVegScatter2D" unique_id=538883431]
+script = ExtResource("7_3eqhl")
+path = "uid://o2t6a5ced4l"
+
+[node name="ScatterItem3" type="Node2D" parent="Clearing4/ClearingVegScatter2D" unique_id=386094747]
+script = ExtResource("7_3eqhl")
+path = "uid://bler2lyd77cti"
+
+[node name="ScatterItem4" type="Node2D" parent="Clearing4/ClearingVegScatter2D" unique_id=435187188]
+script = ExtResource("7_3eqhl")
+path = "uid://b2r2s0nmn6jg4"
+
+[node name="ScatterItem5" type="Node2D" parent="Clearing4/ClearingVegScatter2D" unique_id=167184695]
+script = ExtResource("7_3eqhl")
+path = "uid://bmftgrq2q4whg"
+
+[node name="ScatterItem6" type="Node2D" parent="Clearing4/ClearingVegScatter2D" unique_id=100914223]
+script = ExtResource("7_3eqhl")
+path = "uid://dv4613dta6aux"
+
+[node name="ScatterItem7" type="Node2D" parent="Clearing4/ClearingVegScatter2D" unique_id=1943974303]
+script = ExtResource("7_3eqhl")
+path = "uid://dun0rquwb6dgl"
+
+[node name="ScatterItem8" type="Node2D" parent="Clearing4/ClearingVegScatter2D" unique_id=1822476543]
+script = ExtResource("7_3eqhl")
+path = "uid://ywdohuc3m51t"
+
+[node name="Clearing4ScatterShape" type="Node2D" parent="Clearing4/ClearingVegScatter2D" unique_id=946067412]
+script = ExtResource("5_n0ce7")
+shape = SubResource("Resource_aelso")
+
+[node name="ClearingBushScatter2D" type="Node2D" parent="Clearing4" unique_id=62711529]
+script = ExtResource("1_dtpcq")
+global_seed = 12
+modifier_stack = SubResource("Resource_gte2d")
+
+[node name="ScatterItem1" type="Node2D" parent="Clearing4/ClearingBushScatter2D" unique_id=2073419406]
+script = ExtResource("7_3eqhl")
+path = "uid://dgs4wdtw88voe"
+
+[node name="Clearing4ScatterShape" type="Node2D" parent="Clearing4/ClearingBushScatter2D" unique_id=237217352]
+script = ExtResource("5_n0ce7")
+shape = SubResource("Resource_aelso")
+
+[node name="Clearing5" type="Node2D" parent="." unique_id=1935459300]
+position = Vector2(2150, 2047)
+
+[node name="ClearingVegScatter2D" type="Node2D" parent="Clearing5" unique_id=843799999]
+script = ExtResource("1_dtpcq")
+global_seed = 13
+modifier_stack = SubResource("Resource_rodum")
+
+[node name="ScatterItem1" type="Node2D" parent="Clearing5/ClearingVegScatter2D" unique_id=1121055966]
+script = ExtResource("7_3eqhl")
+path = "uid://bcv7bgkl7nf5p"
+
+[node name="ScatterItem2" type="Node2D" parent="Clearing5/ClearingVegScatter2D" unique_id=22031680]
+script = ExtResource("7_3eqhl")
+path = "uid://o2t6a5ced4l"
+
+[node name="ScatterItem3" type="Node2D" parent="Clearing5/ClearingVegScatter2D" unique_id=93835241]
+script = ExtResource("7_3eqhl")
+path = "uid://bler2lyd77cti"
+
+[node name="ScatterItem4" type="Node2D" parent="Clearing5/ClearingVegScatter2D" unique_id=1666873193]
+script = ExtResource("7_3eqhl")
+path = "uid://b2r2s0nmn6jg4"
+
+[node name="ScatterItem5" type="Node2D" parent="Clearing5/ClearingVegScatter2D" unique_id=1213179669]
+script = ExtResource("7_3eqhl")
+path = "uid://bmftgrq2q4whg"
+
+[node name="ScatterItem6" type="Node2D" parent="Clearing5/ClearingVegScatter2D" unique_id=132232919]
+script = ExtResource("7_3eqhl")
+path = "uid://dv4613dta6aux"
+
+[node name="ScatterItem7" type="Node2D" parent="Clearing5/ClearingVegScatter2D" unique_id=111026676]
+script = ExtResource("7_3eqhl")
+path = "uid://dun0rquwb6dgl"
+
+[node name="ScatterItem8" type="Node2D" parent="Clearing5/ClearingVegScatter2D" unique_id=2004546397]
+script = ExtResource("7_3eqhl")
+path = "uid://ywdohuc3m51t"
+
+[node name="Clearing5ScatterShape" type="Node2D" parent="Clearing5/ClearingVegScatter2D" unique_id=1090453898]
+script = ExtResource("5_n0ce7")
+shape = SubResource("Resource_aelso")
+
+[node name="Clearing5BushScatter2D" type="Node2D" parent="Clearing5" unique_id=1927852680]
+script = ExtResource("1_dtpcq")
+global_seed = 14
+modifier_stack = SubResource("Resource_vc7b8")
+
+[node name="ScatterItem1" type="Node2D" parent="Clearing5/Clearing5BushScatter2D" unique_id=785701522]
+script = ExtResource("7_3eqhl")
+path = "uid://dgs4wdtw88voe"
+
+[node name="Clearing5ScatterShape" type="Node2D" parent="Clearing5/Clearing5BushScatter2D" unique_id=1985807899]
+script = ExtResource("5_n0ce7")
+shape = SubResource("Resource_aelso")
+
+[node name="Clearing6" type="Node2D" parent="." unique_id=1369814762]
+position = Vector2(724, 2418)
+
+[node name="ClearingVegScatter2D" type="Node2D" parent="Clearing6" unique_id=1000285968]
+script = ExtResource("1_dtpcq")
+global_seed = 15
+modifier_stack = SubResource("Resource_e0c0e")
+
+[node name="ScatterItem1" type="Node2D" parent="Clearing6/ClearingVegScatter2D" unique_id=478110841]
+script = ExtResource("7_3eqhl")
+path = "uid://bcv7bgkl7nf5p"
+
+[node name="ScatterItem2" type="Node2D" parent="Clearing6/ClearingVegScatter2D" unique_id=115376341]
+script = ExtResource("7_3eqhl")
+path = "uid://o2t6a5ced4l"
+
+[node name="ScatterItem3" type="Node2D" parent="Clearing6/ClearingVegScatter2D" unique_id=1766679288]
+script = ExtResource("7_3eqhl")
+path = "uid://bler2lyd77cti"
+
+[node name="ScatterItem4" type="Node2D" parent="Clearing6/ClearingVegScatter2D" unique_id=2091901388]
+script = ExtResource("7_3eqhl")
+path = "uid://b2r2s0nmn6jg4"
+
+[node name="ScatterItem5" type="Node2D" parent="Clearing6/ClearingVegScatter2D" unique_id=2039096096]
+script = ExtResource("7_3eqhl")
+path = "uid://bmftgrq2q4whg"
+
+[node name="ScatterItem6" type="Node2D" parent="Clearing6/ClearingVegScatter2D" unique_id=1164504098]
+script = ExtResource("7_3eqhl")
+path = "uid://dv4613dta6aux"
+
+[node name="ScatterItem7" type="Node2D" parent="Clearing6/ClearingVegScatter2D" unique_id=1606678182]
+script = ExtResource("7_3eqhl")
+path = "uid://dun0rquwb6dgl"
+
+[node name="ScatterItem8" type="Node2D" parent="Clearing6/ClearingVegScatter2D" unique_id=1654326286]
+script = ExtResource("7_3eqhl")
+path = "uid://ywdohuc3m51t"
+
+[node name="Clearing6ScatterShape" type="Node2D" parent="Clearing6/ClearingVegScatter2D" unique_id=334920124]
+script = ExtResource("5_n0ce7")
+shape = SubResource("Resource_aelso")
+
+[node name="ClearingBushScatter2D" type="Node2D" parent="Clearing6" unique_id=660992892]
+script = ExtResource("1_dtpcq")
+global_seed = 16
+modifier_stack = SubResource("Resource_2d8fl")
+
+[node name="ScatterItem1" type="Node2D" parent="Clearing6/ClearingBushScatter2D" unique_id=42547146]
+script = ExtResource("7_3eqhl")
+path = "uid://dgs4wdtw88voe"
+
+[node name="Clearing6ScatterShape" type="Node2D" parent="Clearing6/ClearingBushScatter2D" unique_id=151557881]
+script = ExtResource("5_n0ce7")
+shape = SubResource("Resource_aelso")
+
+[node name="Clearing7" type="Node2D" parent="." unique_id=1074696729]
+position = Vector2(724, 2418)
+
+[node name="ClearingVegScatter2D" type="Node2D" parent="Clearing7" unique_id=2031131280]
+script = ExtResource("1_dtpcq")
+global_seed = 17
+modifier_stack = SubResource("Resource_hwg7w")
+
+[node name="ScatterItem1" type="Node2D" parent="Clearing7/ClearingVegScatter2D" unique_id=1718464670]
+script = ExtResource("7_3eqhl")
+path = "uid://bcv7bgkl7nf5p"
+
+[node name="ScatterItem2" type="Node2D" parent="Clearing7/ClearingVegScatter2D" unique_id=1079578339]
+script = ExtResource("7_3eqhl")
+path = "uid://o2t6a5ced4l"
+
+[node name="ScatterItem3" type="Node2D" parent="Clearing7/ClearingVegScatter2D" unique_id=389611456]
+script = ExtResource("7_3eqhl")
+path = "uid://bler2lyd77cti"
+
+[node name="ScatterItem4" type="Node2D" parent="Clearing7/ClearingVegScatter2D" unique_id=1494538189]
+script = ExtResource("7_3eqhl")
+path = "uid://b2r2s0nmn6jg4"
+
+[node name="ScatterItem5" type="Node2D" parent="Clearing7/ClearingVegScatter2D" unique_id=1439932188]
+script = ExtResource("7_3eqhl")
+path = "uid://bmftgrq2q4whg"
+
+[node name="ScatterItem6" type="Node2D" parent="Clearing7/ClearingVegScatter2D" unique_id=1465967604]
+script = ExtResource("7_3eqhl")
+path = "uid://dv4613dta6aux"
+
+[node name="ScatterItem7" type="Node2D" parent="Clearing7/ClearingVegScatter2D" unique_id=204729141]
+script = ExtResource("7_3eqhl")
+path = "uid://dun0rquwb6dgl"
+
+[node name="ScatterItem8" type="Node2D" parent="Clearing7/ClearingVegScatter2D" unique_id=557132121]
+script = ExtResource("7_3eqhl")
+path = "uid://ywdohuc3m51t"
+
+[node name="Clearing7ScatterShape" type="Node2D" parent="Clearing7/ClearingVegScatter2D" unique_id=2061078008]
+script = ExtResource("5_n0ce7")
+shape = SubResource("Resource_aelso")
+
+[node name="ClearingBushScatter2D" type="Node2D" parent="Clearing7" unique_id=1247289104]
+script = ExtResource("1_dtpcq")
+global_seed = 18
+modifier_stack = SubResource("Resource_rwfof")
+
+[node name="ScatterItem1" type="Node2D" parent="Clearing7/ClearingBushScatter2D" unique_id=1557580441]
+script = ExtResource("7_3eqhl")
+path = "uid://dgs4wdtw88voe"
+
+[node name="Clearing7ScatterShape" type="Node2D" parent="Clearing7/ClearingBushScatter2D" unique_id=1401661862]
+script = ExtResource("5_n0ce7")
+shape = SubResource("Resource_aelso")
+
+[node name="Clearing8" type="Node2D" parent="." unique_id=1376257653]
+position = Vector2(724, 2418)
+
+[node name="ClearingVegScatter2D" type="Node2D" parent="Clearing8" unique_id=1848015823]
+script = ExtResource("1_dtpcq")
+global_seed = 19
+modifier_stack = SubResource("Resource_qse0v")
+
+[node name="ScatterItem1" type="Node2D" parent="Clearing8/ClearingVegScatter2D" unique_id=1197004214]
+script = ExtResource("7_3eqhl")
+path = "uid://bcv7bgkl7nf5p"
+
+[node name="ScatterItem2" type="Node2D" parent="Clearing8/ClearingVegScatter2D" unique_id=327392513]
+script = ExtResource("7_3eqhl")
+path = "uid://o2t6a5ced4l"
+
+[node name="ScatterItem3" type="Node2D" parent="Clearing8/ClearingVegScatter2D" unique_id=1930454754]
+script = ExtResource("7_3eqhl")
+path = "uid://bler2lyd77cti"
+
+[node name="ScatterItem4" type="Node2D" parent="Clearing8/ClearingVegScatter2D" unique_id=2062018671]
+script = ExtResource("7_3eqhl")
+path = "uid://b2r2s0nmn6jg4"
+
+[node name="ScatterItem5" type="Node2D" parent="Clearing8/ClearingVegScatter2D" unique_id=176658035]
+script = ExtResource("7_3eqhl")
+path = "uid://bmftgrq2q4whg"
+
+[node name="ScatterItem6" type="Node2D" parent="Clearing8/ClearingVegScatter2D" unique_id=1688158721]
+script = ExtResource("7_3eqhl")
+path = "uid://dv4613dta6aux"
+
+[node name="ScatterItem7" type="Node2D" parent="Clearing8/ClearingVegScatter2D" unique_id=384730941]
+script = ExtResource("7_3eqhl")
+path = "uid://dun0rquwb6dgl"
+
+[node name="ScatterItem8" type="Node2D" parent="Clearing8/ClearingVegScatter2D" unique_id=1677256277]
+script = ExtResource("7_3eqhl")
+path = "uid://ywdohuc3m51t"
+
+[node name="Clearing8ScatterShape" type="Node2D" parent="Clearing8/ClearingVegScatter2D" unique_id=424690482]
+script = ExtResource("5_n0ce7")
+shape = SubResource("Resource_aelso")
+
+[node name="ClearingBushScatter2D" type="Node2D" parent="Clearing8" unique_id=1789127908]
+script = ExtResource("1_dtpcq")
+global_seed = 20
+modifier_stack = SubResource("Resource_tjbd7")
+
+[node name="ScatterItem1" type="Node2D" parent="Clearing8/ClearingBushScatter2D" unique_id=392443097]
+script = ExtResource("7_3eqhl")
+path = "uid://dgs4wdtw88voe"
+
+[node name="Clearing8ScatterShape" type="Node2D" parent="Clearing8/ClearingBushScatter2D" unique_id=17073481]
+script = ExtResource("5_n0ce7")
+shape = SubResource("Resource_aelso")
+
+[node name="Clearing9" type="Node2D" parent="." unique_id=952662292]
+position = Vector2(536, 389)
+
+[node name="ClearingVegScatter2D" type="Node2D" parent="Clearing9" unique_id=1102424871]
+script = ExtResource("1_dtpcq")
+global_seed = 21
+modifier_stack = SubResource("Resource_m15h5")
+
+[node name="ScatterItem1" type="Node2D" parent="Clearing9/ClearingVegScatter2D" unique_id=939181171]
+script = ExtResource("7_3eqhl")
+path = "uid://bcv7bgkl7nf5p"
+
+[node name="ScatterItem2" type="Node2D" parent="Clearing9/ClearingVegScatter2D" unique_id=553740286]
+script = ExtResource("7_3eqhl")
+path = "uid://o2t6a5ced4l"
+
+[node name="ScatterItem3" type="Node2D" parent="Clearing9/ClearingVegScatter2D" unique_id=180131814]
+script = ExtResource("7_3eqhl")
+path = "uid://bler2lyd77cti"
+
+[node name="ScatterItem4" type="Node2D" parent="Clearing9/ClearingVegScatter2D" unique_id=967978605]
+script = ExtResource("7_3eqhl")
+path = "uid://b2r2s0nmn6jg4"
+
+[node name="ScatterItem5" type="Node2D" parent="Clearing9/ClearingVegScatter2D" unique_id=1191609705]
+script = ExtResource("7_3eqhl")
+path = "uid://bmftgrq2q4whg"
+
+[node name="ScatterItem6" type="Node2D" parent="Clearing9/ClearingVegScatter2D" unique_id=2037474173]
+script = ExtResource("7_3eqhl")
+path = "uid://dv4613dta6aux"
+
+[node name="ScatterItem7" type="Node2D" parent="Clearing9/ClearingVegScatter2D" unique_id=732973875]
+script = ExtResource("7_3eqhl")
+path = "uid://dun0rquwb6dgl"
+
+[node name="ScatterItem8" type="Node2D" parent="Clearing9/ClearingVegScatter2D" unique_id=1938533997]
+script = ExtResource("7_3eqhl")
+path = "uid://ywdohuc3m51t"
+
+[node name="Clearing9ScatterShape" type="Node2D" parent="Clearing9/ClearingVegScatter2D" unique_id=1026168309]
+script = ExtResource("5_n0ce7")
+shape = SubResource("Resource_aelso")
+
+[node name="ClearingBushScatter2D" type="Node2D" parent="Clearing9" unique_id=1168397844]
+script = ExtResource("1_dtpcq")
+global_seed = 22
+modifier_stack = SubResource("Resource_5qbk5")
+
+[node name="ScatterItem1" type="Node2D" parent="Clearing9/ClearingBushScatter2D" unique_id=1907292536]
+script = ExtResource("7_3eqhl")
+path = "uid://dgs4wdtw88voe"
+
+[node name="Clearing9ScatterShape" type="Node2D" parent="Clearing9/ClearingBushScatter2D" unique_id=713561401]
+script = ExtResource("5_n0ce7")
+shape = SubResource("Resource_aelso")
+
+[node name="Clearing10" type="Node2D" parent="." unique_id=1501504393]
+position = Vector2(3620, 268)
+
+[node name="ClearingVegScatter2D" type="Node2D" parent="Clearing10" unique_id=432000760]
+script = ExtResource("1_dtpcq")
+global_seed = 23
+modifier_stack = SubResource("Resource_8petx")
+
+[node name="ScatterItem1" type="Node2D" parent="Clearing10/ClearingVegScatter2D" unique_id=36828091]
+script = ExtResource("7_3eqhl")
+path = "uid://bcv7bgkl7nf5p"
+
+[node name="ScatterItem2" type="Node2D" parent="Clearing10/ClearingVegScatter2D" unique_id=340383976]
+script = ExtResource("7_3eqhl")
+path = "uid://o2t6a5ced4l"
+
+[node name="ScatterItem3" type="Node2D" parent="Clearing10/ClearingVegScatter2D" unique_id=957961433]
+script = ExtResource("7_3eqhl")
+path = "uid://bler2lyd77cti"
+
+[node name="ScatterItem4" type="Node2D" parent="Clearing10/ClearingVegScatter2D" unique_id=969381631]
+script = ExtResource("7_3eqhl")
+path = "uid://b2r2s0nmn6jg4"
+
+[node name="ScatterItem5" type="Node2D" parent="Clearing10/ClearingVegScatter2D" unique_id=148285970]
+script = ExtResource("7_3eqhl")
+path = "uid://bmftgrq2q4whg"
+
+[node name="ScatterItem6" type="Node2D" parent="Clearing10/ClearingVegScatter2D" unique_id=1356062820]
+script = ExtResource("7_3eqhl")
+path = "uid://dv4613dta6aux"
+
+[node name="ScatterItem7" type="Node2D" parent="Clearing10/ClearingVegScatter2D" unique_id=330131318]
+script = ExtResource("7_3eqhl")
+path = "uid://dun0rquwb6dgl"
+
+[node name="ScatterItem8" type="Node2D" parent="Clearing10/ClearingVegScatter2D" unique_id=1174441586]
+script = ExtResource("7_3eqhl")
+path = "uid://ywdohuc3m51t"
+
+[node name="Clearing10ScatterShape" type="Node2D" parent="Clearing10/ClearingVegScatter2D" unique_id=1067991962]
+script = ExtResource("5_n0ce7")
+shape = SubResource("Resource_aelso")
+
+[node name="ClearingBushScatter2D" type="Node2D" parent="Clearing10" unique_id=1015778788]
+script = ExtResource("1_dtpcq")
+global_seed = 24
+modifier_stack = SubResource("Resource_37yai")
+
+[node name="ScatterItem1" type="Node2D" parent="Clearing10/ClearingBushScatter2D" unique_id=1477381848]
+script = ExtResource("7_3eqhl")
+path = "uid://dgs4wdtw88voe"
+
+[node name="Clearing10ScatterShape" type="Node2D" parent="Clearing10/ClearingBushScatter2D" unique_id=989767176]
+script = ExtResource("5_n0ce7")
+shape = SubResource("Resource_aelso")

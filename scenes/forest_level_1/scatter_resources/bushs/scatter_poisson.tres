@@ -1,0 +1,7 @@
+[gd_resource type="Resource" format=3 uid="uid://0d1iybs27u4d"]
+
+[ext_resource type="Script" uid="uid://hyqvvrgfx6j5" path="res://addons/scatter2d/src/modifiers/mod_create_inside_poisson.gd" id="1_c7rvk"]
+
+[resource]
+script = ExtResource("1_c7rvk")
+reference_frame = 1

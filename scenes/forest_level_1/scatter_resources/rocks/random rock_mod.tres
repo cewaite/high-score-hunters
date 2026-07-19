@@ -1,0 +1,8 @@
+[gd_resource type="Resource" format=3 uid="uid://bfwcpiqa62dfa"]
+
+[ext_resource type="Script" uid="uid://dud2pkt70o4ui" path="res://addons/scatter2d/src/modifiers/mod_create_inside_random.gd" id="1_0622d"]
+
+[resource]
+script = ExtResource("1_0622d")
+amount = 500
+reference_frame = 1

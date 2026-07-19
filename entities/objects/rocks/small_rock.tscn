@@ -7,6 +7,9 @@ radius = 3.0
 height = 26.0
 
 [node name="SmallRock" type="StaticBody2D" unique_id=1488308284]
+position = Vector2(0, -3)
+collision_layer = 32
+collision_mask = 63
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=591479383]
 position = Vector2(0, -5)

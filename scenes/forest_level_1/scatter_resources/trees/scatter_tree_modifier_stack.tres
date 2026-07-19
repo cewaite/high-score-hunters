@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3 uid="uid://dm3dgdhc1lu0i"]
+
+[ext_resource type="Script" uid="uid://xn7w5wbnwdme" path="res://addons/scatter2d/src/stack/modifier_stack.gd" id="1_ayfsx"]
+[ext_resource type="Script" uid="uid://mvkmr4qqe3h0" path="res://addons/scatter2d/src/modifiers/modifier_base.gd" id="2_ay0e3"]
+[ext_resource type="Resource" uid="uid://dv4uuy0rily5g" path="res://scenes/forest_level_1/scatter_resources/trees/scatter_tree_poisson.tres" id="3_xkecs"]
+
+[resource]
+script = ExtResource("1_ayfsx")
+stack = Array[ExtResource("2_ay0e3")]([ExtResource("3_xkecs")])
