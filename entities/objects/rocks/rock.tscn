@@ -10,12 +10,22 @@ collision_layer = 32
 collision_mask = 62
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=591479383]
-position = Vector2(-0.5, -11.5)
+position = Vector2(0.5, -6.5)
 texture = ExtResource("1_80rgo")
 region_enabled = true
 region_rect = Rect2(96, 230, 31, 23)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=723671324]
+position = Vector2(0.5, -1.5)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_b8poq")
+
+[node name="BulletStopArea2D" type="Area2D" parent="." unique_id=749907073]
+position = Vector2(1, 5)
+collision_layer = 512
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletStopArea2D" unique_id=1593218689]
 position = Vector2(-0.5, -6.5)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_b8poq")

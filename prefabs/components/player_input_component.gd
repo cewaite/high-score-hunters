@@ -6,7 +6,7 @@ var wants_shoot: bool = false
 func get_component_name() -> StringName: 
 	return "PlayerInputComponent"
 
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	wants_sprint = Input.is_action_pressed("sprint")
 	wants_shoot = Input.is_action_just_pressed("shoot")
 

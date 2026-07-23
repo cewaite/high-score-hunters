@@ -1,0 +1,10 @@
+[gd_resource type="Resource" format=3 uid="uid://4feivrge6jhr"]
+
+[ext_resource type="Script" uid="uid://xn7w5wbnwdme" path="res://addons/scatter2d/src/stack/modifier_stack.gd" id="1_gf55u"]
+[ext_resource type="Script" uid="uid://mvkmr4qqe3h0" path="res://addons/scatter2d/src/modifiers/modifier_base.gd" id="2_4ledc"]
+[ext_resource type="Resource" uid="uid://ct5o6mku3qm2a" path="res://scenes/forest_level_1/scatter_resources/rocks/random_rotate_mod.tres" id="3_0lflq"]
+[ext_resource type="Resource" uid="uid://bjpg73yw3lcqi" path="res://scenes/forest_level_1/scatter_resources/rocks/edge_mod.tres" id="4_4uys4"]
+
+[resource]
+script = ExtResource("1_gf55u")
+stack = Array[ExtResource("2_4ledc")]([ExtResource("3_0lflq"), ExtResource("4_4uys4")])

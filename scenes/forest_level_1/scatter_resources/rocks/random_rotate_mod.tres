@@ -1,0 +1,7 @@
+[gd_resource type="Resource" format=3 uid="uid://ct5o6mku3qm2a"]
+
+[ext_resource type="Script" uid="uid://ca3v4wua5un07" path="res://addons/scatter2d/src/modifiers/mod_randomize_rotation.gd" id="1_2oybm"]
+
+[resource]
+script = ExtResource("1_2oybm")
+reference_frame = 2

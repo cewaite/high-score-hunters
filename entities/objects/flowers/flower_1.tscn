@@ -5,7 +5,7 @@
 [node name="Flower1" type="Node2D" unique_id=1398298483]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1679762216]
-position = Vector2(-3, -8)
+position = Vector2(-3, -4)
 texture = ExtResource("1_06st5")
 region_enabled = true
 region_rect = Rect2(143, 392, 12, 20)

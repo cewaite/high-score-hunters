@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://dh5nnsrxyiplx"]
+
+[ext_resource type="Script" uid="uid://bs552ptia1wcw" path="res://prefabs/particles/explosion_particles/explosion_particles.gd" id="1_wvm7u"]
+
+[sub_resource type="Curve" id="Curve_7c84d"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.4966216, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.02491486), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_wvm7u"]
+curve = SubResource("Curve_7c84d")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_7c84d"]
+particle_flag_disable_z = true
+spread = 180.0
+initial_velocity_min = 80.0
+initial_velocity_max = 100.0
+gravity = Vector3(0, 0, 0)
+scale_curve = SubResource("CurveTexture_wvm7u")
+
+[node name="ExplosionParticles" type="GPUParticles2D" unique_id=931777897]
+emitting = false
+amount = 20
+lifetime = 0.2
+one_shot = true
+explosiveness = 1.0
+trail_lifetime = 0.1
+process_material = SubResource("ParticleProcessMaterial_7c84d")
+script = ExtResource("1_wvm7u")
+
+[node name="Timer" type="Timer" parent="." unique_id=481688228]
+wait_time = 2.0
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

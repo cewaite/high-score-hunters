@@ -11,11 +11,20 @@ func handle_aiming(mouse_pos: Vector2, delta: float):
 	gun.global_position = gun_pivot.global_position + mouse_direction * gun.gun_hold_distance
 	
 	if mouse_direction.x < 0:
-		gun.sprite.flip_v = true
+		#gun.sprite.flip_v = true
+		gun.scale.y = -1
 	else:
-		gun.sprite.flip_v = false
+		#gun.sprite.flip_v = false
+		gun.scale.y = 1
+	
 	gun.show_behind_parent = mouse_direction.y < 0
 	gun.look_at(mouse_pos)
 
 func shoot(mouse_pos: Vector2):
 	gun.shoot(mouse_pos)
+
+func can_shoot() -> bool:
+	return gun.can_shoot()
+
+func reload(amount: int) -> int:
+	return gun.reload(amount)

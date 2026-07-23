@@ -13,6 +13,10 @@ func _on_area_entered(hitbox: HitBox):
 	if health_comp.has_method("take_damage") and owner != hitbox.owner:
 		health_comp.take_damage(hitbox.damage)
 
+func take_damage(damage):
+	if health_comp.has_method("take_damage"):
+		health_comp.take_damage(damage)
+
 func disable_collider():
 	collider_disabled = true
 	collider.set_deferred("disabled", true)

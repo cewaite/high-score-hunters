@@ -5,5 +5,8 @@
 [node name="Bush2" unique_id=1695365069 instance=ExtResource("1_p676i")]
 
 [node name="Sprite2D" parent="." index="0" unique_id=1997441709]
-position = Vector2(0, -6)
+position = Vector2(-0.5, -9.5)
 region_rect = Rect2(98, 105, 27, 21)
+
+[node name="BushArea2D" parent="." index="1" unique_id=269236968]
+position = Vector2(-0.5, -7)

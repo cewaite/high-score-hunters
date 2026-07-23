@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://ctgpmpy8s7vmq"]
+
+[ext_resource type="Script" uid="uid://cr6ri6kovls5m" path="res://scenes/ui/player_ui/player_ui.gd" id="1_hrok7"]
+[ext_resource type="Texture2D" uid="uid://bmx3866ibvsgk" path="res://assets/ammo/ammo_BAshotgun_empty.png" id="2_m8cl3"]
+[ext_resource type="Texture2D" uid="uid://khhgwr2etj7v" path="res://assets/ammo/ammo_BAshotgun.png" id="3_vopia"]
+
+[node name="PlayerUI" type="Control" unique_id=179350087 node_paths=PackedStringArray("ammo_sprites", "score_label")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_hrok7")
+ammo_sprites = [NodePath("MarginContainer/HBoxContainer/AmmoTextureRect1/FullAmmoTextureRect5"), NodePath("MarginContainer/HBoxContainer/AmmoTextureRect2/FullAmmoTextureRect5"), NodePath("MarginContainer/HBoxContainer/AmmoTextureRect3/FullAmmoTextureRect5"), NodePath("MarginContainer/HBoxContainer/AmmoTextureRect4/FullAmmoTextureRect5"), NodePath("MarginContainer/HBoxContainer/AmmoTextureRect5/FullAmmoTextureRect5")]
+score_label = NodePath("MarginContainer/HighScoreLabel")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1733373714]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=297732020]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+
+[node name="AmmoTextureRect1" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=1171879627]
+layout_mode = 2
+texture = ExtResource("2_m8cl3")
+
+[node name="FullAmmoTextureRect5" type="TextureRect" parent="MarginContainer/HBoxContainer/AmmoTextureRect1" unique_id=1618489730]
+layout_mode = 0
+offset_right = 24.0
+offset_bottom = 50.0
+texture = ExtResource("3_vopia")
+
+[node name="AmmoTextureRect2" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=1659683036]
+layout_mode = 2
+texture = ExtResource("2_m8cl3")
+
+[node name="FullAmmoTextureRect5" type="TextureRect" parent="MarginContainer/HBoxContainer/AmmoTextureRect2" unique_id=1260530622]
+layout_mode = 0
+offset_right = 24.0
+offset_bottom = 50.0
+texture = ExtResource("3_vopia")
+
+[node name="AmmoTextureRect3" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=1722872046]
+layout_mode = 2
+texture = ExtResource("2_m8cl3")
+
+[node name="FullAmmoTextureRect5" type="TextureRect" parent="MarginContainer/HBoxContainer/AmmoTextureRect3" unique_id=509424917]
+layout_mode = 0
+offset_right = 24.0
+offset_bottom = 50.0
+texture = ExtResource("3_vopia")
+
+[node name="AmmoTextureRect4" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=1833511341]
+layout_mode = 2
+texture = ExtResource("2_m8cl3")
+
+[node name="FullAmmoTextureRect5" type="TextureRect" parent="MarginContainer/HBoxContainer/AmmoTextureRect4" unique_id=106272598]
+layout_mode = 0
+offset_right = 24.0
+offset_bottom = 50.0
+texture = ExtResource("3_vopia")
+
+[node name="AmmoTextureRect5" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=1462681639]
+layout_mode = 2
+texture = ExtResource("2_m8cl3")
+
+[node name="FullAmmoTextureRect5" type="TextureRect" parent="MarginContainer/HBoxContainer/AmmoTextureRect5" unique_id=1590263822]
+layout_mode = 0
+offset_right = 24.0
+offset_bottom = 50.0
+texture = ExtResource("3_vopia")
+
+[node name="HighScoreLabel" type="RichTextLabel" parent="MarginContainer" unique_id=1956827778]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/shadow_offset_x = -5
+theme_override_constants/shadow_offset_y = 5
+theme_override_constants/outline_size = 5
+text = "0"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1

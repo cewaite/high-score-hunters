@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://5yjsn7kut6e1"]
+
+[ext_resource type="Script" uid="uid://d3gu21vmadudk" path="res://entities/objects/ammo_drop/ammo_drop.gd" id="1_6815y"]
+[ext_resource type="Texture2D" uid="uid://dnjafe7wjb0rg" path="res://assets/revolversss.png" id="1_uvr27"]
+[ext_resource type="PackedScene" uid="uid://c7r43hd4oc33p" path="res://prefabs/particles/fire_particles.tscn" id="3_47p2r"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_uvr27"]
+radius = 11.0
+
+[node name="AmmoDrop" type="Node2D" unique_id=847885493]
+script = ExtResource("1_6815y")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2123549276]
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("1_uvr27")
+region_enabled = true
+region_rect = Rect2(6, 3, 16, 9)
+
+[node name="PickpArea2D" type="Area2D" parent="." unique_id=1382317302]
+collision_layer = 16
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PickpArea2D" unique_id=917348347]
+shape = SubResource("CircleShape2D_uvr27")
+
+[node name="FireParticles" parent="." unique_id=290320347 instance=ExtResource("3_47p2r")]
+position = Vector2(10, -2)
+
+[connection signal="body_entered" from="PickpArea2D" to="." method="_on_pickp_area_2d_body_entered"]

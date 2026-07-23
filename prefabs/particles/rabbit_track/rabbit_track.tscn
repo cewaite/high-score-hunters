@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://c0nsbs4crixqp"]
+
+[ext_resource type="Script" uid="uid://bc332wkxxief2" path="res://prefabs/particles/rabbit_track/track.gd" id="1_tyuv1"]
+[ext_resource type="Texture2D" uid="uid://dmkul8f6dsq6b" path="res://assets/rabbit_track.png" id="2_y8do5"]
+
+[node name="RabbitTrack" type="Node2D" unique_id=1921743585 node_paths=PackedStringArray("sprite")]
+script = ExtResource("1_tyuv1")
+sprite = NodePath("Sprite2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=249937684]
+texture = ExtResource("2_y8do5")

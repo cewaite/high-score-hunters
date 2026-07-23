@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://kb6qjivlt1ud"]
+
+[ext_resource type="Script" uid="uid://durqq5qxuv4v7" path="res://globals/game_manager/game_manager.gd" id="1_e8pdb"]
+[ext_resource type="PackedScene" uid="uid://bfk8n61exw5s" path="res://scenes/forest_level_1/forest_level_1_unpacked.tscn" id="2_ctu20"]
+[ext_resource type="PackedScene" uid="uid://bajr7b11kd2yt" path="res://scenes/ui/ui_manager/ui_manager.tscn" id="2_j3sgn"]
+[ext_resource type="PackedScene" uid="uid://i4whm1eeq2yj" path="res://entities/animals/rabbit/rabbit.tscn" id="4_qfmkk"]
+[ext_resource type="PackedScene" uid="uid://2dyv7ne15t4y" path="res://entities/animals/deer/deer.tscn" id="5_0bnvm"]
+[ext_resource type="PackedScene" uid="uid://5yjsn7kut6e1" path="res://entities/objects/ammo_drop/ammo_drop.tscn" id="6_mcos4"]
+
+[node name="GameManager" type="Node2D" unique_id=2139162432 node_paths=PackedStringArray("ui", "main_menu_camera")]
+y_sort_enabled = true
+script = ExtResource("1_e8pdb")
+ui = NodePath("UIManager")
+main_menu_camera = NodePath("MainMenuCamera2D")
+
+[node name="UIManager" parent="." unique_id=859618267 instance=ExtResource("2_j3sgn")]
+
+[node name="ForestLevel1Unpacked" parent="." unique_id=1142864095 instance=ExtResource("2_ctu20")]
+
+[node name="NavigationRegion2D" parent="ForestLevel1Unpacked" index="1" unique_id=489686162]
+visible = false
+
+[node name="Rabbit" parent="." unique_id=231135317 instance=ExtResource("4_qfmkk")]
+position = Vector2(1405, 1360)
+
+[node name="Deer" parent="." unique_id=2110085969 instance=ExtResource("5_0bnvm")]
+position = Vector2(1940, 1454)
+
+[node name="AmmoDrop" parent="." unique_id=847885493 instance=ExtResource("6_mcos4")]
+position = Vector2(1772, 1426)
+
+[node name="MainMenuCamera2D" type="Camera2D" parent="." unique_id=1825856649]
+position = Vector2(539, 387)
+
+[editable path="ForestLevel1Unpacked"]

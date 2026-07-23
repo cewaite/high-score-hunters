@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bkdtc2gwbcwxm"]
+
+[ext_resource type="Script" uid="uid://bipihggcve0x4" path="res://tools/rabbit_spawner/rabbit_spawner_area_2d.gd" id="1_3frya"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5815k"]
+radius = 200.0
+
+[node name="RabbitSpawnerArea2D" type="Area2D" unique_id=1159441585]
+collision_layer = 32
+collision_mask = 32
+script = ExtResource("1_3frya")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=312570617]
+shape = SubResource("CircleShape2D_5815k")
+debug_color = Color(0.46988016, 0.29651842, 0.119127564, 0.41960785)

@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://l7vjdg68em8q" path="res://prefabs/components/gun_component.gd" id="4_q5hoy"]
 [ext_resource type="Script" uid="uid://b85c0p1eu1w6e" path="res://prefabs/components/sprint_component.gd" id="5_xlabh"]
 [ext_resource type="PackedScene" uid="uid://h2kfva1m6a8x" path="res://prefabs/gun/gun.tscn" id="6_spe4g"]
+[ext_resource type="Script" uid="uid://crnmvl7lg5vtq" path="res://prefabs/components/detection_component.gd" id="6_v383d"]
 [ext_resource type="Script" uid="uid://dxjxkfeitlvlr" path="res://entities/hunter_player/player_camera.gd" id="8_yigj4"]
 [ext_resource type="Script" uid="uid://bm4of1ns8ghbl" path="res://prefabs/components/movement_component.gd" id="26_04wo0"]
 [ext_resource type="Script" uid="uid://bta2xyal6l54p" path="res://prefabs/components/player_input_component.gd" id="27_n7pib"]
@@ -13,7 +14,10 @@
 radius = 2.0
 height = 6.0
 
-[node name="HunterPlayer" type="CharacterBody2D" unique_id=252903619 node_paths=PackedStringArray("player_input", "move_comp", "sprint_comp", "gun_comp", "camera")]
+[sub_resource type="CircleShape2D" id="CircleShape2D_yigj4"]
+radius = 20.0
+
+[node name="HunterPlayer" type="CharacterBody2D" unique_id=252903619 node_paths=PackedStringArray("player_input", "move_comp", "sprint_comp", "gun_comp", "detection_comp", "camera")]
 y_sort_enabled = true
 collision_layer = 3
 collision_mask = 62
@@ -22,6 +26,7 @@ player_input = NodePath("Components/PlayerInputComponent")
 move_comp = NodePath("Components/MovementComponent")
 sprint_comp = NodePath("Components/SprintComponent")
 gun_comp = NodePath("Components/GunComponent")
+detection_comp = NodePath("DetectionComponent")
 camera = NodePath("PlayerCamera")
 
 [node name="Components" type="Node" parent="." unique_id=344383371]
@@ -60,5 +65,20 @@ position = Vector2(0, -5)
 position = Vector2(0, -5)
 
 [node name="PlayerCamera" type="Camera2D" parent="." unique_id=1968065963 node_paths=PackedStringArray("player")]
+limit_left = 0
+limit_top = 0
+limit_right = 4000
+limit_bottom = 3000
 script = ExtResource("8_yigj4")
 player = NodePath("..")
+
+[node name="DetectionComponent" type="Area2D" parent="." unique_id=1699025833 node_paths=PackedStringArray("parent", "collisionShape")]
+collision_layer = 2
+collision_mask = 4
+script = ExtResource("6_v383d")
+parent = NodePath("..")
+collisionShape = NodePath("CollisionShape2D")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionComponent" unique_id=452033556]
+shape = SubResource("CircleShape2D_yigj4")
+debug_color = Color(0.3624319, 0.6173712, 9.62615e-07, 0.41960785)

@@ -3,3 +3,9 @@
 [ext_resource type="PackedScene" uid="uid://bll3cg5mogw7e" path="res://entities/objects/bushes/bush_object/bush_object.tscn" id="1_v14ih"]
 
 [node name="Bush1" unique_id=1695365069 instance=ExtResource("1_v14ih")]
+
+[node name="Sprite2D" parent="." index="0" unique_id=1997441709]
+position = Vector2(0, -8.5)
+
+[node name="BushArea2D" parent="." index="1" unique_id=269236968]
+position = Vector2(0, -7)

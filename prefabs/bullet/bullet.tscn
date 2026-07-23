@@ -10,11 +10,11 @@ height = 3.85
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_h56tm"]
 radius = 1.0
-height = 4.5
+height = 6.0
 
 [node name="Bullet" type="CharacterBody2D" unique_id=1530447041]
 collision_layer = 8
-collision_mask = 38
+collision_mask = 32
 script = ExtResource("1_ihqe4")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=787709739]
@@ -32,3 +32,5 @@ collider = NodePath("CollisionShape2D")
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_h56tm")
 debug_color = Color(0.9953883, 0, 0.21403652, 0.41960785)
+
+[connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]

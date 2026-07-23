@@ -3,11 +3,23 @@
 [ext_resource type="Script" uid="uid://1de4663og8kg" path="res://entities/objects/bushes/bush_object/bush_object.gd" id="1_gw5bu"]
 [ext_resource type="Texture2D" uid="uid://c3i3f7iaticsn" path="res://assets/Nature_assets_32.png" id="1_tgt74"]
 
-[node name="BushObject" type="Node2D" unique_id=1695365069]
+[sub_resource type="CircleShape2D" id="CircleShape2D_bl6am"]
+radius = 14.0
+
+[node name="BushObject" type="Node2D" unique_id=1695365069 groups=["bush"]]
 script = ExtResource("1_gw5bu")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1997441709]
-position = Vector2(0, -4)
+position = Vector2(0, -7.5)
 texture = ExtResource("1_tgt74")
 region_enabled = true
 region_rect = Rect2(98, 77, 28, 17)
+
+[node name="BushArea2D" type="Area2D" parent="." unique_id=269236968 groups=["bush"]]
+position = Vector2(0, -3.5)
+collision_layer = 32
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BushArea2D" unique_id=708134425 groups=["bush"]]
+position = Vector2(0, -2)
+shape = SubResource("CircleShape2D_bl6am")

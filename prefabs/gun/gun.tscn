@@ -1,22 +1,46 @@
 [gd_scene format=3 uid="uid://h2kfva1m6a8x"]
 
 [ext_resource type="Script" uid="uid://cux0sa3q5x4gn" path="res://prefabs/gun/gun.gd" id="1_8kxoa"]
-[ext_resource type="PackedScene" uid="uid://8p4yogbcj1eg" path="res://prefabs/bullet/bullet.tscn" id="2_6j24n"]
 [ext_resource type="Texture2D" uid="uid://dnjafe7wjb0rg" path="res://assets/revolversss.png" id="3_6j24n"]
+[ext_resource type="PackedScene" uid="uid://c7r43hd4oc33p" path="res://prefabs/particles/fire_particles.tscn" id="3_7tf0u"]
 
-[node name="Gun" type="Node2D" unique_id=1719242307 node_paths=PackedStringArray("sprite", "muzzle_marker")]
+[node name="Gun" type="Node2D" unique_id=1719242307 node_paths=PackedStringArray("shoot_particles", "vapor_line", "sprite", "ray_cast", "fire_timer")]
 script = ExtResource("1_8kxoa")
-BULLET = ExtResource("2_6j24n")
+shoot_particles = NodePath("FireParticles")
+vapor_line = NodePath("VaporLine2D")
 sprite = NodePath("Sprite2D")
 gun_hold_distance = 1.0
-muzzle_marker = NodePath("MuzzleMarker")
+ray_cast = NodePath("RayCast2D")
+fire_timer = NodePath("FireRateTimer")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=994075814]
-position = Vector2(5, -1)
+position = Vector2(2.4000003, -5.9604645e-08)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("3_6j24n")
 region_enabled = true
 region_rect = Rect2(6, 3, 16, 9)
 
 [node name="MuzzleMarker" type="Marker2D" parent="." unique_id=1399433000]
-position = Vector2(11, -3)
+position = Vector2(8.4, -2)
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=432679385]
+position = Vector2(8.4, -2)
+rotation = -1.5707964
+scale = Vector2(2, 1)
+target_position = Vector2(0, 400)
+collision_mask = 640
+collide_with_areas = true
+collide_with_bodies = false
+
+[node name="FireRateTimer" type="Timer" parent="." unique_id=1962823471]
+one_shot = true
+
+[node name="FireParticles" parent="." unique_id=290320347 instance=ExtResource("3_7tf0u")]
+position = Vector2(8.4, -2)
+
+[node name="VaporLine2D" type="Line2D" parent="." unique_id=733690781]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(8.4, -2)
+points = PackedVector2Array(0, 0, 230, 0)
+width = 1.0
+default_color = Color(0.7380309, 0.73803085, 0.7380308, 1)
