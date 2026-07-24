@@ -1,22 +1,35 @@
 [gd_scene format=3 uid="uid://bajr7b11kd2yt"]
 
 [ext_resource type="Script" uid="uid://bgvlnjk1caxaj" path="res://scenes/ui/ui_manager/ui_manager.gd" id="1_1fsrh"]
+[ext_resource type="PackedScene" uid="uid://fcfmgj8kvjt1" path="res://scenes/ui/pause_menu/pause_menu.tscn" id="3_1fsrh"]
 [ext_resource type="PackedScene" uid="uid://ctgpmpy8s7vmq" path="res://scenes/ui/player_ui/player_ui.tscn" id="3_s4feh"]
 [ext_resource type="PackedScene" uid="uid://c1tao2uy2dnfe" path="res://scenes/ui/main_menu/main_menu.tscn" id="4_rpsbb"]
 [ext_resource type="PackedScene" uid="uid://bcgpdkwy4jcsi" path="res://scenes/ui/fade/fade_effect.tscn" id="4_s4feh"]
+[ext_resource type="PackedScene" uid="uid://d2oq34q0tmhtp" path="res://scenes/ui/end_screen/end_screen.tscn" id="5_70hun"]
 
-[node name="UIManager" type="CanvasLayer" unique_id=859618267 node_paths=PackedStringArray("fade_effect", "main_menu", "player_ui")]
+[node name="UIManager" type="CanvasLayer" unique_id=859618267 node_paths=PackedStringArray("fade_effect", "main_menu", "player_ui", "pause_menu", "end_screen")]
 script = ExtResource("1_1fsrh")
 fade_effect = NodePath("FadeEffect")
 main_menu = NodePath("MainMenu")
 player_ui = NodePath("PlayerUI")
+pause_menu = NodePath("PauseMenu")
+end_screen = NodePath("EndScreen")
 
 [node name="MainMenu" parent="." unique_id=867409017 instance=ExtResource("4_rpsbb")]
 
 [node name="PlayerUI" parent="." unique_id=179350087 instance=ExtResource("3_s4feh")]
 visible = false
+mouse_filter = 1
+
+[node name="PauseMenu" parent="." unique_id=2114368587 instance=ExtResource("3_1fsrh")]
+visible = false
 
 [node name="FadeEffect" parent="." unique_id=2012768616 instance=ExtResource("4_s4feh")]
 mouse_behavior_recursive = 1
 
+[node name="EndScreen" parent="." unique_id=1773868646 instance=ExtResource("5_70hun")]
+visible = false
+
 [connection signal="start_game" from="MainMenu" to="." method="_on_main_menu_start_game"]
+[connection signal="resume_game" from="PauseMenu" to="." method="_on_pause_menu_resume_game"]
+[connection signal="restart_game" from="EndScreen" to="." method="_on_end_screen_restart_game"]

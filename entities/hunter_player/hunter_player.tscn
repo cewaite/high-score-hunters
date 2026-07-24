@@ -38,11 +38,13 @@ metadata/_custom_type_script = "uid://bta2xyal6l54p"
 [node name="MovementComponent" type="Node" parent="Components" unique_id=381919520 node_paths=PackedStringArray("parent")]
 script = ExtResource("26_04wo0")
 parent = NodePath("../..")
+max_speed = 60.0
 metadata/_custom_type_script = "uid://bm4of1ns8ghbl"
 
 [node name="SprintComponent" type="Node" parent="Components" unique_id=1823395616 node_paths=PackedStringArray("parent")]
 script = ExtResource("5_xlabh")
 parent = NodePath("../..")
+max_speed = 100.0
 
 [node name="GunComponent" type="Node" parent="Components" unique_id=1156729132 node_paths=PackedStringArray("gun", "gun_pivot")]
 script = ExtResource("4_q5hoy")

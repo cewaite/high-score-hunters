@@ -25,8 +25,10 @@ enum ANIMAL_STATE {
 @export var flee_timer_max := 5.0
 @export var flee_segment_length := 150.0
 @export var flee_total_distance := 700.0
+var flee_time_remaining := 0.0
 
 @export_range(0.0, 1.0) var bush_charge_chance := 0.25
+
 
 var curr_state: ANIMAL_STATE = ANIMAL_STATE.IDLE
 
@@ -34,11 +36,15 @@ var curr_speed := 0.0
 var state_timer := 0.0
 
 var flee_distance_remaining := 0.0
-var flee_player_pos := Vector2.ZERO
 var flee_target: Node2D
+
+var detected_player: Node2D = null
+
+
 
 func _ready():
 	enter_idle()
+
 
 
 func _physics_process(delta):
@@ -61,22 +67,34 @@ func _physics_process(delta):
 #-------------------------------------------------
 
 func enter_idle():
+
 	curr_state = ANIMAL_STATE.IDLE
 	curr_speed = 0
-	state_timer = randf_range(wander_timer_min, wander_timer_max)
+	detected_player = null
+
+	state_timer = randf_range(
+		wander_timer_min,
+		wander_timer_max
+	)
+
 
 
 func handle_idle(delta):
+
 	state_timer -= delta
 
 	if state_timer <= 0:
 		enter_wander()
 
 
+
 func enter_wander():
+
 	curr_state = ANIMAL_STATE.WANDER
 	curr_speed = wander_speed
+
 	pick_new_destination()
+
 
 
 func handle_wander(delta):
@@ -87,8 +105,10 @@ func handle_wander(delta):
 		enter_idle()
 
 
+
 func enter_flee(player: Node2D):
 
+	detected_player = player
 	flee_target = player
 
 	curr_state = ANIMAL_STATE.FLEE
@@ -96,26 +116,37 @@ func enter_flee(player: Node2D):
 
 	flee_distance_remaining = flee_total_distance
 
+	flee_time_remaining = randf_range(
+		flee_timer_min,
+		flee_timer_max
+	)
+
 	pick_next_flee_destination()
 
 
+
 func pick_next_flee_destination():
+
 	var flee_direction = (
 		global_position - flee_target.global_position
 	).normalized()
 
-	# 25% chance to blindly run through cover
+
+	# Deer may attempt to escape through cover
 	if randf() < bush_charge_chance:
+
 		var bush = get_random_bush_pos()
 
 		if bush != Vector2.ZERO:
 			nav2d.target_position = bush
 			return
 
-	# Otherwise continue escaping
+
+	# Add randomness so escape paths are unpredictable
 	flee_direction = flee_direction.rotated(
 		randf_range(-PI / 3.0, PI / 3.0)
 	)
+
 
 	nav2d.target_position = (
 		global_position +
@@ -123,7 +154,10 @@ func pick_next_flee_destination():
 	)
 
 
+
 func handle_flee(delta):
+
+	flee_time_remaining -= delta
 
 	navigate(delta)
 
@@ -131,10 +165,23 @@ func handle_flee(delta):
 
 		flee_distance_remaining -= flee_segment_length
 
-		if flee_distance_remaining <= 0:
-			enter_idle()
+
+		if flee_distance_remaining <= 0 or flee_time_remaining <= 0:
+
+			if detected_player and flee_time_remaining > 0:
+
+				flee_target = detected_player
+				flee_distance_remaining = flee_total_distance
+
+				pick_next_flee_destination()
+
+			else:
+				enter_idle()
+
+
 		else:
 			pick_next_flee_destination()
+
 
 
 #-------------------------------------------------
@@ -142,15 +189,19 @@ func handle_flee(delta):
 #-------------------------------------------------
 
 func navigate(delta):
+
 	if nav2d.is_navigation_finished():
 		return
+
 
 	var next := nav2d.get_next_path_position()
 	var direction := global_position.direction_to(next)
 
+
 	position += direction * curr_speed * delta
 
-	if curr_speed > 0:
+
+	if curr_speed > 0 and track_comp:
 		track_comp.place_track(direction)
 
 
@@ -168,7 +219,10 @@ func pick_new_destination():
 
 
 
-func get_random_point_in_circle(radius: float, center := Vector2.ZERO) -> Vector2:
+func get_random_point_in_circle(
+	radius: float,
+	center := Vector2.ZERO
+) -> Vector2:
 
 	var angle = randf() * TAU
 	var r = radius * sqrt(randf())
@@ -181,28 +235,52 @@ func get_random_bush_pos() -> Vector2:
 
 	var bushes: Array[Area2D] = []
 
+
 	for area in wander_area.get_overlapping_areas():
+
 		if area.is_in_group("bush"):
 			bushes.append(area)
 
+
 	if bushes.is_empty():
+
 		return get_random_point_in_circle(
 			wander_radius,
 			global_position
 		)
 
+
 	return bushes.pick_random().global_position
 
 
+
+#-------------------------------------------------
+# DETECTION
+#-------------------------------------------------
+
 func _on_hearing_area_2d_area_entered(area: Area2D) -> void:
+
 	if area is DetectionComponent:
-		var player = area.owner
-		enter_flee(player)
+
+		detected_player = area.parent
+		enter_flee(detected_player)
+
+
+
+func _on_hearing_area_2d_area_exited(area: Area2D) -> void:
+
+	if area is DetectionComponent:
+
+		if area.parent == detected_player:
+			detected_player = null
+
+
 
 #-------------------------------------------------
 # DEATH
 #-------------------------------------------------
 
 func die():
+
 	SignalController.animal_death.emit(score)
 	call_deferred("queue_free")

@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bmx3866ibvsgk" path="res://assets/ammo/ammo_BAshotgun_empty.png" id="2_m8cl3"]
 [ext_resource type="Texture2D" uid="uid://khhgwr2etj7v" path="res://assets/ammo/ammo_BAshotgun.png" id="3_vopia"]
 
-[node name="PlayerUI" type="Control" unique_id=179350087 node_paths=PackedStringArray("ammo_sprites", "score_label")]
+[node name="PlayerUI" type="Control" unique_id=179350087 node_paths=PackedStringArray("ammo_sprites", "timer_label", "score_label")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -13,7 +13,8 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_hrok7")
 ammo_sprites = [NodePath("MarginContainer/HBoxContainer/AmmoTextureRect1/FullAmmoTextureRect5"), NodePath("MarginContainer/HBoxContainer/AmmoTextureRect2/FullAmmoTextureRect5"), NodePath("MarginContainer/HBoxContainer/AmmoTextureRect3/FullAmmoTextureRect5"), NodePath("MarginContainer/HBoxContainer/AmmoTextureRect4/FullAmmoTextureRect5"), NodePath("MarginContainer/HBoxContainer/AmmoTextureRect5/FullAmmoTextureRect5")]
-score_label = NodePath("MarginContainer/HighScoreLabel")
+timer_label = NodePath("MarginContainer/VBoxContainer/TimeLabel")
+score_label = NodePath("MarginContainer/VBoxContainer/HighScoreLabel")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1733373714]
 layout_mode = 1
@@ -82,7 +83,20 @@ offset_right = 24.0
 offset_bottom = 50.0
 texture = ExtResource("3_vopia")
 
-[node name="HighScoreLabel" type="RichTextLabel" parent="MarginContainer" unique_id=1956827778]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=349170978]
+layout_mode = 2
+
+[node name="TimeLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer" unique_id=1468248622]
+layout_mode = 2
+theme_override_constants/shadow_offset_x = -5
+theme_override_constants/shadow_offset_y = 5
+theme_override_constants/outline_size = 5
+text = "00:00"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 2
+
+[node name="HighScoreLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer" unique_id=1956827778]
 layout_mode = 2
 size_flags_vertical = 0
 theme_override_constants/shadow_offset_x = -5
@@ -92,5 +106,5 @@ text = "0"
 fit_content = true
 scroll_active = false
 autowrap_mode = 0
-horizontal_alignment = 1
+horizontal_alignment = 2
 vertical_alignment = 1

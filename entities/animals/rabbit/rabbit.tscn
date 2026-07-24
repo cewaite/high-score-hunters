@@ -29,7 +29,8 @@ track_comp = NodePath("TrackComponent")
 nav2d = NodePath("NavigationAgent2D")
 wander_area = NodePath("WanderArea2D")
 hearing_area = NodePath("HearingArea2D")
-run_speed = 150.0
+run_speed = 100.0
+flee_total_distance = 300.0
 
 [node name="Components" type="Node" parent="." unique_id=2145698719]
 

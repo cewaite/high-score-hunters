@@ -21,11 +21,12 @@ enum ANIMAL_STATE {
 @export var wander_timer_min := 3.0
 @export var wander_timer_max := 5.0
 
-@export var flee_timer_min := 3.0
-@export var flee_timer_max := 5.0
+@export var flee_timer_min := 2.0
+@export var flee_timer_max := 4.0
 @export var flee_segment_length := 100.0
 @export var flee_total_distance := 400.0
 
+var flee_time_remaining := 0.0
 
 var curr_state: ANIMAL_STATE = ANIMAL_STATE.IDLE
 
@@ -35,9 +36,13 @@ var state_timer := 0.0
 var flee_distance_remaining := 0.0
 var flee_target: Node2D
 
+var detected_player: Node2D = null
+
+
 
 func _ready():
 	enter_idle()
+
 
 
 func _physics_process(delta):
@@ -60,15 +65,20 @@ func _physics_process(delta):
 #-------------------------------------------------
 
 func enter_idle():
+
 	curr_state = ANIMAL_STATE.IDLE
 	curr_speed = 0
+	detected_player = null
+
 	state_timer = randf_range(
 		wander_timer_min,
 		wander_timer_max
 	)
 
 
+
 func handle_idle(delta):
+
 	state_timer -= delta
 
 	if state_timer <= 0:
@@ -77,13 +87,16 @@ func handle_idle(delta):
 
 
 func enter_wander():
+
 	curr_state = ANIMAL_STATE.WANDER
 	curr_speed = wander_speed
+
 	pick_new_destination()
 
 
 
 func handle_wander(delta):
+
 	navigate(delta)
 
 	if nav2d.is_navigation_finished():
@@ -93,17 +106,18 @@ func handle_wander(delta):
 
 func enter_flee(player: Node2D):
 
+	detected_player = player
 	flee_target = player
 
 	curr_state = ANIMAL_STATE.FLEE
 	curr_speed = run_speed
 
-	state_timer = randf_range(
+	flee_distance_remaining = flee_total_distance
+
+	flee_time_remaining = randf_range(
 		flee_timer_min,
 		flee_timer_max
 	)
-
-	flee_distance_remaining = flee_total_distance
 
 	pick_next_flee_destination()
 
@@ -113,6 +127,7 @@ func pick_next_flee_destination():
 
 	# Final segment: attempt to hide in bush
 	if flee_distance_remaining <= flee_segment_length:
+
 		nav2d.target_position = get_random_bush_pos()
 		return
 
@@ -122,7 +137,7 @@ func pick_next_flee_destination():
 	).normalized()
 
 
-	# Add some randomness so rabbits don't flee in perfect lines
+	# Rabbits flee unpredictably
 	flee_direction = flee_direction.rotated(
 		randf_range(-PI / 6.0, PI / 6.0)
 	)
@@ -137,14 +152,28 @@ func pick_next_flee_destination():
 
 func handle_flee(delta):
 
+	flee_time_remaining -= delta
+
 	navigate(delta)
 
 	if nav2d.is_navigation_finished():
 
 		flee_distance_remaining -= flee_segment_length
 
-		if flee_distance_remaining <= 0:
-			enter_idle()
+
+		if flee_distance_remaining <= 0 or flee_time_remaining <= 0:
+
+			if detected_player and flee_time_remaining > 0:
+
+				flee_target = detected_player
+				flee_distance_remaining = flee_total_distance
+
+				pick_next_flee_destination()
+
+			else:
+				enter_idle()
+
+
 		else:
 			pick_next_flee_destination()
 
@@ -167,7 +196,6 @@ func navigate(delta):
 	position += direction * curr_speed * delta
 
 
-	# Leave tracks only while moving
 	if curr_speed > 0 and track_comp:
 		track_comp.place_track(direction)
 
@@ -212,11 +240,13 @@ func get_random_bush_pos() -> Vector2:
 
 
 	for area in wander_area.get_overlapping_areas():
+
 		if area.is_in_group("bush"):
 			bushes.append(area)
 
 
 	if bushes.is_empty():
+
 		return get_random_point_in_circle(
 			wander_radius,
 			global_position
@@ -234,13 +264,26 @@ func get_random_bush_pos() -> Vector2:
 func _on_hearing_area_2d_area_entered(area: Area2D) -> void:
 
 	if area is DetectionComponent:
-		var player = area.owner
-		enter_flee(player)
+
+		detected_player = area.parent
+		enter_flee(detected_player)
+
+
+
+func _on_hearing_area_2d_area_exited(area: Area2D) -> void:
+
+	if area is DetectionComponent:
+
+		if area.parent == detected_player:
+			detected_player = null
+
+
 
 #-------------------------------------------------
 # DEATH
 #-------------------------------------------------
 
 func die():
+
 	SignalController.animal_death.emit(score)
 	call_deferred("queue_free")

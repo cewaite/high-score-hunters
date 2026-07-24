@@ -29,7 +29,9 @@ track_comp = NodePath("TrackComponent")
 nav2d = NodePath("NavigationAgent2D")
 wander_area = NodePath("WanderArea2D")
 hearing_area = NodePath("HearingArea2D")
-run_speed = 200.0
+run_speed = 180.0
+flee_total_distance = 500.0
+bush_charge_chance = 0.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2034453538]
 position = Vector2(1, -8)

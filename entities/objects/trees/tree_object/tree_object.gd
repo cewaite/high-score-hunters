@@ -1,7 +1,7 @@
 class_name TreeObject extends StaticBody2D
 
 @export var sprite: Sprite2D
-@export var decreased_opacity: float = 0.5 # Value Sprite opacity is decreased to 0 - 1
+@export var decreased_opacity: float = 0.3 # Value Sprite opacity is decreased to 0 - 1
 @export var opacity_speed: float = 0.5 # how quick opacity is decreased secs
 
 var player_under_tree: bool = false
@@ -11,7 +11,7 @@ func reset_opacity():
 	sprite.self_modulate.a = lerp(self_modulate.a, 1.0, opacity_speed)
 
 func decrease_opacity():
-	sprite.self_modulate.a = lerp(self_modulate.a, 0.5, opacity_speed)
+	sprite.self_modulate.a = lerp(self_modulate.a, decreased_opacity, opacity_speed)
 
 # Area should only be on player level but check to make sure
 func _on_transparency_detector_body_entered(body: Node2D) -> void:

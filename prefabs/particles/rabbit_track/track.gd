@@ -12,4 +12,4 @@ func _ready()-> void:
 
 	await tween.finished
 
-	queue_free()
+	call_deferred("queue_free")

@@ -6,6 +6,7 @@ class_name SprintComponent extends Component
 @export var acceleration: float = 2000
 @export var friction: float = 3000
 
+
 func get_component_name() -> StringName: 
 	return "SprintComponent"
 
