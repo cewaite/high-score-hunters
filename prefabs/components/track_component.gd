@@ -30,7 +30,8 @@ func place_track(direction: Vector2):
 
 	var track = TRACK.instantiate() as Track
 
-	get_tree().current_scene.add_child(track)
+	var level = get_tree().get_first_node_in_group("level")
+	level.add_child(track)
 	track.global_position = curr_foot.global_position
 	track.rotation = direction.angle() + PI / 2
 

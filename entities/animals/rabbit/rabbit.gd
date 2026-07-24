@@ -9,6 +9,7 @@ enum ANIMAL_STATE {
 @export var score: int = 50
 
 @export var track_comp: TrackComponent
+@export var animation_comp: AnimationComponent
 
 @export var nav2d: NavigationAgent2D
 @export var wander_area: Area2D
@@ -68,7 +69,6 @@ func enter_idle():
 
 	curr_state = ANIMAL_STATE.IDLE
 	curr_speed = 0
-	detected_player = null
 
 	state_timer = randf_range(
 		wander_timer_min,
@@ -184,18 +184,13 @@ func handle_flee(delta):
 #-------------------------------------------------
 
 func navigate(delta):
-
 	if nav2d.is_navigation_finished():
 		return
-
-
 	var next := nav2d.get_next_path_position()
 	var direction := global_position.direction_to(next)
-
-
 	position += direction * curr_speed * delta
-
-
+	if animation_comp:
+		animation_comp.update_direction(direction)
 	if curr_speed > 0 and track_comp:
 		track_comp.place_track(direction)
 
@@ -286,4 +281,8 @@ func _on_hearing_area_2d_area_exited(area: Area2D) -> void:
 func die():
 
 	SignalController.animal_death.emit(score)
-	call_deferred("queue_free")
+
+	if animation_comp:
+		await animation_comp.play_death()
+	
+	queue_free()

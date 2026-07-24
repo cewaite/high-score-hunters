@@ -19,6 +19,7 @@ enum ACTION_STATE {
 @export var sprint_comp: SprintComponent
 @export var gun_comp: GunComponent
 @export var detection_comp: DetectionComponent
+@export var anim_sprite: AnimatedSprite2D
 
 @export var camera: PlayerCamera
 
@@ -34,18 +35,31 @@ func _physics_process(delta):
 	move_and_slide()
 
 func update_movement_state():
-	if player_input.wants_sprint: # and can sprint
+
+	if player_input.wants_sprint:
 		curr_move_state = MOVE_STATE.SPRINTING
-	
+		play_animation("walk")
+		anim_sprite.speed_scale = 2
+
 	elif player_input.get_movement_input() != Vector2.ZERO:
 		curr_move_state = MOVE_STATE.WALKING
-	
+		play_animation("walk")
+		anim_sprite.speed_scale = 1
+
 	else:
 		curr_move_state = MOVE_STATE.IDLE
+		play_animation("idle")
+	
+func play_animation(anim_name: String):
+	if anim_sprite.animation != anim_name:
+		anim_sprite.play(anim_name)
+
+func flip_sprite():
+	var direction = player_input.get_movement_input()
+	if abs(direction.x) > 0.1:
+		anim_sprite.flip_h = direction.x < 0
 
 func update_action_state():
-	# elif player_input.wants_relaod
-	
 	if player_input.wants_shoot and gun_comp.can_shoot():
 		curr_action_state = ACTION_STATE.SHOOT
 	
@@ -53,6 +67,7 @@ func update_action_state():
 		curr_action_state = ACTION_STATE.NONE
 
 func handle_movement(delta: float) -> void:
+	flip_sprite()
 	var input_vector = player_input.get_movement_input().normalized()
 	if player_input.wants_sprint: # and can sprint
 		sprint_comp.handle_sprint(input_vector, delta)

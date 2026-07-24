@@ -1,11 +1,147 @@
 [gd_scene format=3 uid="uid://i4whm1eeq2yj"]
 
-[ext_resource type="Texture2D" uid="uid://5swlgjl75hee" path="res://assets/MinifolksForestAnimals/Without outline/MiniBunny.png" id="1_0k2ac"]
 [ext_resource type="Script" uid="uid://crxdufvoki3re" path="res://entities/animals/rabbit/rabbit.gd" id="1_2pss4"]
 [ext_resource type="PackedScene" uid="uid://hj03sgu06i3p" path="res://prefabs/hurtbox/hurtbox.tscn" id="2_ag6sa"]
 [ext_resource type="Script" uid="uid://c67oq8r3f3v1j" path="res://prefabs/components/health_component.gd" id="3_0f68w"]
+[ext_resource type="Script" uid="uid://bxa5x22m1vg65" path="res://prefabs/components/animation_component.gd" id="3_hnac5"]
 [ext_resource type="Script" uid="uid://dasnhwieu2d84" path="res://prefabs/components/track_component.gd" id="5_hepkk"]
 [ext_resource type="PackedScene" uid="uid://c0nsbs4crixqp" path="res://prefabs/particles/rabbit_track/rabbit_track.tscn" id="6_2xbbx"]
+[ext_resource type="Texture2D" uid="uid://vuqoc01ewmx5" path="res://assets/MinifolksForestAnimals/Outline/MiniBunny.png" id="8_ag6ff"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_siq3q"]
+atlas = ExtResource("8_ag6ff")
+region = Rect2(0, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bsumk"]
+atlas = ExtResource("8_ag6ff")
+region = Rect2(32, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a2hri"]
+atlas = ExtResource("8_ag6ff")
+region = Rect2(64, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jogv3"]
+atlas = ExtResource("8_ag6ff")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g3nj0"]
+atlas = ExtResource("8_ag6ff")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s8b24"]
+atlas = ExtResource("8_ag6ff")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wwore"]
+atlas = ExtResource("8_ag6ff")
+region = Rect2(96, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ngyo0"]
+atlas = ExtResource("8_ag6ff")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yxcdl"]
+atlas = ExtResource("8_ag6ff")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a3ju0"]
+atlas = ExtResource("8_ag6ff")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_652do"]
+atlas = ExtResource("8_ag6ff")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a7tjx"]
+atlas = ExtResource("8_ag6ff")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t1tyv"]
+atlas = ExtResource("8_ag6ff")
+region = Rect2(32, 64, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hnac5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_siq3q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bsumk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a2hri")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a2hri")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a2hri")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a2hri")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a2hri")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a2hri")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a2hri")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a2hri")
+}],
+"loop": true,
+"name": &"die",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jogv3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g3nj0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s8b24")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wwore")
+}],
+"loop": true,
+"name": &"flee",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ngyo0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yxcdl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a3ju0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_652do")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a7tjx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t1tyv")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0k2ac"]
 radius = 0.99999994
@@ -21,11 +157,12 @@ radius = 100.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_hepkk"]
 radius = 80.0
 
-[node name="Rabbit" type="CharacterBody2D" unique_id=231135317 node_paths=PackedStringArray("track_comp", "nav2d", "wander_area", "hearing_area")]
+[node name="Rabbit" type="CharacterBody2D" unique_id=231135317 node_paths=PackedStringArray("track_comp", "animation_comp", "nav2d", "wander_area", "hearing_area")]
 collision_layer = 4
 collision_mask = 40
 script = ExtResource("1_2pss4")
 track_comp = NodePath("TrackComponent")
+animation_comp = NodePath("Components/AnimationComponent")
 nav2d = NodePath("NavigationAgent2D")
 wander_area = NodePath("WanderArea2D")
 hearing_area = NodePath("HearingArea2D")
@@ -39,11 +176,16 @@ script = ExtResource("3_0f68w")
 parent = NodePath("../..")
 metadata/_custom_type_script = "uid://c67oq8r3f3v1j"
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1774220624]
-position = Vector2(0, -3)
-texture = ExtResource("1_0k2ac")
-region_enabled = true
-region_rect = Rect2(11, 24, 10, 7)
+[node name="AnimationComponent" type="Node" parent="Components" unique_id=823181052 node_paths=PackedStringArray("parent", "animated_sprite")]
+script = ExtResource("3_hnac5")
+parent = NodePath("../..")
+animated_sprite = NodePath("../../AnimatedSprite2D")
+metadata/_custom_type_script = "uid://bxa5x22m1vg65"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=16728053]
+position = Vector2(0, -15)
+sprite_frames = SubResource("SpriteFrames_hnac5")
+animation = &"die"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=456467413]
 position = Vector2(-1, -1)

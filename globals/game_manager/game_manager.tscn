@@ -1,16 +1,14 @@
 [gd_scene format=3 uid="uid://kb6qjivlt1ud"]
 
 [ext_resource type="Script" uid="uid://durqq5qxuv4v7" path="res://globals/game_manager/game_manager.gd" id="1_e8pdb"]
-[ext_resource type="PackedScene" uid="uid://bfk8n61exw5s" path="res://scenes/forest_level_1/forest_level_1_unpacked.tscn" id="2_ctu20"]
 [ext_resource type="PackedScene" uid="uid://bajr7b11kd2yt" path="res://scenes/ui/ui_manager/ui_manager.tscn" id="2_j3sgn"]
+[ext_resource type="AudioStream" uid="uid://ddiomjy15cfe8" path="res://assets/sfx/HSH.mp3" id="3_q5eha"]
 
-[node name="GameManager" type="Node2D" unique_id=2139162432 node_paths=PackedStringArray("ui", "main_menu_camera", "curr_level", "player_spawn", "daylight_timer")]
+[node name="GameManager" type="Node2D" unique_id=2139162432 node_paths=PackedStringArray("ui", "main_menu_camera", "daylight_timer")]
 y_sort_enabled = true
 script = ExtResource("1_e8pdb")
 ui = NodePath("UIManager")
 main_menu_camera = NodePath("MainMenuCamera2D")
-curr_level = NodePath("ForestLevel1Unpacked")
-player_spawn = NodePath("ForestLevel1Unpacked/PlayerSpawn")
 daylight_timer = NodePath("DaylightTimer")
 
 [node name="UIManager" parent="." unique_id=859618267 instance=ExtResource("2_j3sgn")]
@@ -18,14 +16,15 @@ daylight_timer = NodePath("DaylightTimer")
 [node name="MainMenuCamera2D" type="Camera2D" parent="." unique_id=1825856649]
 position = Vector2(539, 387)
 
-[node name="ForestLevel1Unpacked" parent="." unique_id=1142864095 instance=ExtResource("2_ctu20")]
-
 [node name="DaylightTimer" type="Timer" parent="." unique_id=1575334641]
-wait_time = 15.0
+wait_time = 180.0
 one_shot = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=881451659]
+stream = ExtResource("3_q5eha")
+autoplay = true
+parameters/looping = true
 
 [connection signal="restart" from="UIManager" to="." method="_on_ui_manager_restart"]
 [connection signal="start" from="UIManager" to="." method="_on_ui_manager_start"]
 [connection signal="timeout" from="DaylightTimer" to="." method="_on_daylight_timer_timeout"]
-
-[editable path="ForestLevel1Unpacked"]

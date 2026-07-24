@@ -1,11 +1,158 @@
 [gd_scene format=3 uid="uid://2dyv7ne15t4y"]
 
 [ext_resource type="Script" uid="uid://0o8sffrkh8gc" path="res://entities/animals/deer/deer.gd" id="1_kmo7c"]
-[ext_resource type="Texture2D" uid="uid://ce5mj7s6uvg5d" path="res://assets/MinifolksForestAnimals/Without outline/MiniDeer2.png" id="1_u5ali"]
+[ext_resource type="Texture2D" uid="uid://bqbtbp1kjr5tg" path="res://assets/MinifolksForestAnimals/Outline/MiniDeer2.png" id="2_dxnfe"]
 [ext_resource type="Script" uid="uid://c67oq8r3f3v1j" path="res://prefabs/components/health_component.gd" id="2_q68vn"]
 [ext_resource type="PackedScene" uid="uid://hj03sgu06i3p" path="res://prefabs/hurtbox/hurtbox.tscn" id="4_mp0km"]
 [ext_resource type="Script" uid="uid://dasnhwieu2d84" path="res://prefabs/components/track_component.gd" id="4_ypjkr"]
 [ext_resource type="PackedScene" uid="uid://c4n8ytq4yu2vj" path="res://prefabs/particles/deer_track/deer_track.tscn" id="5_dxnfe"]
+[ext_resource type="Script" uid="uid://bxa5x22m1vg65" path="res://prefabs/components/animation_component.gd" id="7_uk5k7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dxnfe"]
+atlas = ExtResource("2_dxnfe")
+region = Rect2(0, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6i7bv"]
+atlas = ExtResource("2_dxnfe")
+region = Rect2(32, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ag4t"]
+atlas = ExtResource("2_dxnfe")
+region = Rect2(64, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cfdgj"]
+atlas = ExtResource("2_dxnfe")
+region = Rect2(96, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uk5k7"]
+atlas = ExtResource("2_dxnfe")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5a75y"]
+atlas = ExtResource("2_dxnfe")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_phlpb"]
+atlas = ExtResource("2_dxnfe")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d60sd"]
+atlas = ExtResource("2_dxnfe")
+region = Rect2(96, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vu1td"]
+atlas = ExtResource("2_dxnfe")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ctp1a"]
+atlas = ExtResource("2_dxnfe")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nn1c0"]
+atlas = ExtResource("2_dxnfe")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hflhq"]
+atlas = ExtResource("2_dxnfe")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pg2yp"]
+atlas = ExtResource("2_dxnfe")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1g4is"]
+atlas = ExtResource("2_dxnfe")
+region = Rect2(32, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ixmd8"]
+atlas = ExtResource("2_dxnfe")
+region = Rect2(64, 64, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6i7bv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dxnfe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6i7bv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8ag4t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cfdgj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cfdgj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cfdgj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cfdgj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cfdgj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cfdgj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cfdgj")
+}],
+"loop": true,
+"name": &"die",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uk5k7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5a75y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_phlpb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d60sd")
+}],
+"loop": true,
+"name": &"flee",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vu1td")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ctp1a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nn1c0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hflhq")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pg2yp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1g4is")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ixmd8")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_q68vn"]
 radius = 2.0
@@ -21,11 +168,12 @@ radius = 100.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_ypjkr"]
 radius = 80.0
 
-[node name="Deer" type="CharacterBody2D" unique_id=2110085969 node_paths=PackedStringArray("track_comp", "nav2d", "wander_area", "hearing_area")]
+[node name="Deer" type="CharacterBody2D" unique_id=2110085969 node_paths=PackedStringArray("track_comp", "animation_comp", "nav2d", "wander_area", "hearing_area")]
 collision_layer = 4
 collision_mask = 40
 script = ExtResource("1_kmo7c")
 track_comp = NodePath("TrackComponent")
+animation_comp = NodePath("AnimationComponent")
 nav2d = NodePath("NavigationAgent2D")
 wander_area = NodePath("WanderArea2D")
 hearing_area = NodePath("HearingArea2D")
@@ -33,11 +181,10 @@ run_speed = 180.0
 flee_total_distance = 500.0
 bush_charge_chance = 0.0
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2034453538]
-position = Vector2(1, -8)
-texture = ExtResource("1_u5ali")
-region_enabled = true
-region_rect = Rect2(41, 15, 14, 16)
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1144094440]
+position = Vector2(0, -15)
+sprite_frames = SubResource("SpriteFrames_6i7bv")
+animation = &"die"
 
 [node name="Components" type="Node" parent="." unique_id=1784321524]
 
@@ -94,5 +241,10 @@ position = Vector2(-3, 0)
 
 [node name="RightFoot" type="Marker2D" parent="TrackComponent" unique_id=1863831531]
 position = Vector2(4, 0)
+
+[node name="AnimationComponent" type="Node" parent="." unique_id=2067862850 node_paths=PackedStringArray("parent", "animated_sprite")]
+script = ExtResource("7_uk5k7")
+parent = NodePath("..")
+animated_sprite = NodePath("../AnimatedSprite2D")
 
 [connection signal="area_entered" from="HearingArea2D" to="." method="_on_hearing_area_2d_area_entered"]

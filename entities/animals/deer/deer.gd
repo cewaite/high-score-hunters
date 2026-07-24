@@ -6,28 +6,36 @@ enum ANIMAL_STATE {
 	FLEE
 }
 
+
 @export var score: int = 200
 
 @export var track_comp: TrackComponent
+@export var animation_comp: AnimationComponent
 
 @export var nav2d: NavigationAgent2D
 @export var wander_area: Area2D
 @export var hearing_area: Area2D
 
+
 @export var wander_speed := 35.0
 @export var run_speed := 300.0
 @export var wander_radius := 100.0
 
+
 @export var wander_timer_min := 3.0
 @export var wander_timer_max := 5.0
 
+
 @export var flee_timer_min := 3.0
 @export var flee_timer_max := 5.0
+
 @export var flee_segment_length := 150.0
 @export var flee_total_distance := 700.0
-var flee_time_remaining := 0.0
 
-@export_range(0.0, 1.0) var bush_charge_chance := 0.25
+
+@export_range(0.0, 1.0)
+var bush_charge_chance := 0.25
+
 
 
 var curr_state: ANIMAL_STATE = ANIMAL_STATE.IDLE
@@ -35,14 +43,17 @@ var curr_state: ANIMAL_STATE = ANIMAL_STATE.IDLE
 var curr_speed := 0.0
 var state_timer := 0.0
 
-var flee_distance_remaining := 0.0
-var flee_target: Node2D
 
+var flee_distance_remaining := 0.0
+var flee_time_remaining := 0.0
+
+var flee_target: Node2D
 var detected_player: Node2D = null
 
 
 
 func _ready():
+
 	enter_idle()
 
 
@@ -62,6 +73,8 @@ func _physics_process(delta):
 
 
 
+
+
 #-------------------------------------------------
 # STATE FUNCTIONS
 #-------------------------------------------------
@@ -70,7 +83,6 @@ func enter_idle():
 
 	curr_state = ANIMAL_STATE.IDLE
 	curr_speed = 0
-	detected_player = null
 
 	state_timer = randf_range(
 		wander_timer_min,
@@ -83,7 +95,12 @@ func handle_idle(delta):
 
 	state_timer -= delta
 
-	if state_timer <= 0:
+	# Check if player appears while idle
+	var player = is_player_still_detected()
+
+	if player:
+		enter_flee(player)
+	elif state_timer <= 0:
 		enter_wander()
 
 
@@ -99,10 +116,19 @@ func enter_wander():
 
 func handle_wander(delta):
 
+	var player = is_player_still_detected()
+
+	if player:
+		enter_flee(player)
+		return
+
+
 	navigate(delta)
 
 	if nav2d.is_navigation_finished():
 		enter_idle()
+
+
 
 
 
@@ -120,34 +146,26 @@ func enter_flee(player: Node2D):
 		flee_timer_min,
 		flee_timer_max
 	)
-
 	pick_next_flee_destination()
 
 
-
 func pick_next_flee_destination():
-
+	if not flee_target:
+		return
 	var flee_direction = (
 		global_position - flee_target.global_position
 	).normalized()
-
-
-	# Deer may attempt to escape through cover
+	
+	# Deer sometimes chooses cover
 	if randf() < bush_charge_chance:
-
 		var bush = get_random_bush_pos()
-
 		if bush != Vector2.ZERO:
 			nav2d.target_position = bush
 			return
 
-
-	# Add randomness so escape paths are unpredictable
 	flee_direction = flee_direction.rotated(
 		randf_range(-PI / 3.0, PI / 3.0)
 	)
-
-
 	nav2d.target_position = (
 		global_position +
 		flee_direction * flee_segment_length
@@ -155,51 +173,49 @@ func pick_next_flee_destination():
 
 
 
+
+
 func handle_flee(delta):
+	# Refresh detection every frame
+	var player = is_player_still_detected()
+	if player:
+		detected_player = player
+		flee_target = player
 
-	flee_time_remaining -= delta
-
+		# Keep extending flee time while threatened
+		flee_time_remaining = randf_range(
+			flee_timer_min,
+			flee_timer_max
+		)
+	else:
+		flee_time_remaining -= delta
 	navigate(delta)
 
+
 	if nav2d.is_navigation_finished():
-
 		flee_distance_remaining -= flee_segment_length
-
-
-		if flee_distance_remaining <= 0 or flee_time_remaining <= 0:
-
-			if detected_player and flee_time_remaining > 0:
-
-				flee_target = detected_player
-				flee_distance_remaining = flee_total_distance
-
-				pick_next_flee_destination()
-
-			else:
-				enter_idle()
-
-
-		else:
-			pick_next_flee_destination()
-
-
+		# Player gone and flee timer expired
+		if flee_time_remaining <= 0 and not detected_player:
+			enter_idle()
+			return
+		# Continue escaping
+		pick_next_flee_destination()
 
 #-------------------------------------------------
 # MOVEMENT
 #-------------------------------------------------
 
 func navigate(delta):
-
 	if nav2d.is_navigation_finished():
 		return
-
 
 	var next := nav2d.get_next_path_position()
 	var direction := global_position.direction_to(next)
 
-
 	position += direction * curr_speed * delta
 
+	if animation_comp:
+		animation_comp.update_direction(direction)
 
 	if curr_speed > 0 and track_comp:
 		track_comp.place_track(direction)
@@ -218,69 +234,66 @@ func pick_new_destination():
 	)
 
 
-
 func get_random_point_in_circle(
 	radius: float,
 	center := Vector2.ZERO
 ) -> Vector2:
-
 	var angle = randf() * TAU
 	var r = radius * sqrt(randf())
-
-	return center + Vector2(cos(angle), sin(angle)) * r
+	return center + Vector2(
+		cos(angle),
+		sin(angle)
+	) * r
 
 
 
 func get_random_bush_pos() -> Vector2:
-
 	var bushes: Array[Area2D] = []
-
-
 	for area in wander_area.get_overlapping_areas():
-
 		if area.is_in_group("bush"):
 			bushes.append(area)
-
-
 	if bushes.is_empty():
-
 		return get_random_point_in_circle(
 			wander_radius,
 			global_position
 		)
-
-
 	return bushes.pick_random().global_position
-
 
 
 #-------------------------------------------------
 # DETECTION
 #-------------------------------------------------
 
-func _on_hearing_area_2d_area_entered(area: Area2D) -> void:
+func is_player_still_detected() -> Node2D:
+	for area in hearing_area.get_overlapping_areas():
+		if area is DetectionComponent:
+			return area.parent
+	return null
 
+
+func _on_hearing_area_2d_area_entered(area: Area2D):
 	if area is DetectionComponent:
-
-		detected_player = area.parent
-		enter_flee(detected_player)
+		enter_flee(area.parent)
 
 
-
-func _on_hearing_area_2d_area_exited(area: Area2D) -> void:
-
-	if area is DetectionComponent:
-
-		if area.parent == detected_player:
-			detected_player = null
-
-
+#func _on_hearing_area_2d_area_exited(area: Area2D):
+	#if area is DetectionComponent:
+		#if area.parent == detected_player:
+			## Do not instantly clear it.
+			## Let flee timer handle losing interest.
+			#pass
 
 #-------------------------------------------------
 # DEATH
 #-------------------------------------------------
 
+
+
 func die():
 
 	SignalController.animal_death.emit(score)
-	call_deferred("queue_free")
+
+	if animation_comp:
+		animation_comp.play_death()
+	else:
+		queue_free()

@@ -2,10 +2,12 @@ class_name RabbitSpawner extends Area2D
 
 const RABBIT = preload("uid://i4whm1eeq2yj")
 
+@export var parent_level: Node2D
+
 @export var spawn_timer_min: float = 20.0
 @export var spawn_timer_max: float = 30.0
 @export var init_rabbits: int = 5
-@export var continuous_spawn_flag: bool = true
+@export var enabled: bool = false
 
 var bush_areas: Array[Area2D] = []
 
@@ -29,7 +31,7 @@ func _ready() -> void:
 		spawn_rabbit()
 
 	# Begin spawning rabbits over time
-	if continuous_spawn_flag:
+	if enabled:
 		spawn_loop()
 
 
@@ -50,4 +52,4 @@ func spawn_rabbit() -> void:
 	var rabbit = RABBIT.instantiate() as Rabbit
 
 	rabbit.global_position = bush.global_position
-	get_tree().current_scene.add_child(rabbit)
+	parent_level.add_child(rabbit)

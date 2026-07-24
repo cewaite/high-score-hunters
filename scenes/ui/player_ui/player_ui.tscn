@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://ctgpmpy8s7vmq"]
 
 [ext_resource type="Script" uid="uid://cr6ri6kovls5m" path="res://scenes/ui/player_ui/player_ui.gd" id="1_hrok7"]
-[ext_resource type="Texture2D" uid="uid://bmx3866ibvsgk" path="res://assets/ammo/ammo_BAshotgun_empty.png" id="2_m8cl3"]
-[ext_resource type="Texture2D" uid="uid://khhgwr2etj7v" path="res://assets/ammo/ammo_BAshotgun.png" id="3_vopia"]
+[ext_resource type="Texture2D" uid="uid://ccfjpkkvyuagk" path="res://assets/ammo/ammo_revolver_empty_v1.png" id="2_1ek40"]
+[ext_resource type="Texture2D" uid="uid://c8hh347psefds" path="res://assets/ammo/ammo_revolver_v1.png" id="3_1ek40"]
 
 [node name="PlayerUI" type="Control" unique_id=179350087 node_paths=PackedStringArray("ammo_sprites", "timer_label", "score_label")]
 layout_mode = 3
@@ -12,7 +12,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_hrok7")
-ammo_sprites = [NodePath("MarginContainer/HBoxContainer/AmmoTextureRect1/FullAmmoTextureRect5"), NodePath("MarginContainer/HBoxContainer/AmmoTextureRect2/FullAmmoTextureRect5"), NodePath("MarginContainer/HBoxContainer/AmmoTextureRect3/FullAmmoTextureRect5"), NodePath("MarginContainer/HBoxContainer/AmmoTextureRect4/FullAmmoTextureRect5"), NodePath("MarginContainer/HBoxContainer/AmmoTextureRect5/FullAmmoTextureRect5")]
+ammo_sprites = [NodePath("MarginContainer/HBoxContainer/AmmoTextureRect1/FullAmmoTextureRect5"), NodePath("MarginContainer/HBoxContainer/AmmoTextureRect6/FullAmmoTextureRect5"), NodePath("MarginContainer/HBoxContainer/AmmoTextureRect7/FullAmmoTextureRect5"), NodePath("MarginContainer/HBoxContainer/AmmoTextureRect8/FullAmmoTextureRect5"), NodePath("MarginContainer/HBoxContainer/AmmoTextureRect9/FullAmmoTextureRect5")]
 timer_label = NodePath("MarginContainer/VBoxContainer/TimeLabel")
 score_label = NodePath("MarginContainer/VBoxContainer/HighScoreLabel")
 
@@ -35,53 +35,53 @@ size_flags_vertical = 0
 
 [node name="AmmoTextureRect1" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=1171879627]
 layout_mode = 2
-texture = ExtResource("2_m8cl3")
+texture = ExtResource("2_1ek40")
 
 [node name="FullAmmoTextureRect5" type="TextureRect" parent="MarginContainer/HBoxContainer/AmmoTextureRect1" unique_id=1618489730]
 layout_mode = 0
-offset_right = 24.0
-offset_bottom = 50.0
-texture = ExtResource("3_vopia")
+offset_right = 19.0
+offset_bottom = 43.0
+texture = ExtResource("3_1ek40")
 
-[node name="AmmoTextureRect2" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=1659683036]
+[node name="AmmoTextureRect6" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=1924670225]
 layout_mode = 2
-texture = ExtResource("2_m8cl3")
+texture = ExtResource("2_1ek40")
 
-[node name="FullAmmoTextureRect5" type="TextureRect" parent="MarginContainer/HBoxContainer/AmmoTextureRect2" unique_id=1260530622]
+[node name="FullAmmoTextureRect5" type="TextureRect" parent="MarginContainer/HBoxContainer/AmmoTextureRect6" unique_id=2032180200]
 layout_mode = 0
-offset_right = 24.0
-offset_bottom = 50.0
-texture = ExtResource("3_vopia")
+offset_right = 19.0
+offset_bottom = 43.0
+texture = ExtResource("3_1ek40")
 
-[node name="AmmoTextureRect3" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=1722872046]
+[node name="AmmoTextureRect7" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=1271666461]
 layout_mode = 2
-texture = ExtResource("2_m8cl3")
+texture = ExtResource("2_1ek40")
 
-[node name="FullAmmoTextureRect5" type="TextureRect" parent="MarginContainer/HBoxContainer/AmmoTextureRect3" unique_id=509424917]
+[node name="FullAmmoTextureRect5" type="TextureRect" parent="MarginContainer/HBoxContainer/AmmoTextureRect7" unique_id=587317635]
 layout_mode = 0
-offset_right = 24.0
-offset_bottom = 50.0
-texture = ExtResource("3_vopia")
+offset_right = 19.0
+offset_bottom = 43.0
+texture = ExtResource("3_1ek40")
 
-[node name="AmmoTextureRect4" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=1833511341]
+[node name="AmmoTextureRect8" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=1710134903]
 layout_mode = 2
-texture = ExtResource("2_m8cl3")
+texture = ExtResource("2_1ek40")
 
-[node name="FullAmmoTextureRect5" type="TextureRect" parent="MarginContainer/HBoxContainer/AmmoTextureRect4" unique_id=106272598]
+[node name="FullAmmoTextureRect5" type="TextureRect" parent="MarginContainer/HBoxContainer/AmmoTextureRect8" unique_id=636246523]
 layout_mode = 0
-offset_right = 24.0
-offset_bottom = 50.0
-texture = ExtResource("3_vopia")
+offset_right = 19.0
+offset_bottom = 43.0
+texture = ExtResource("3_1ek40")
 
-[node name="AmmoTextureRect5" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=1462681639]
+[node name="AmmoTextureRect9" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=1305649003]
 layout_mode = 2
-texture = ExtResource("2_m8cl3")
+texture = ExtResource("2_1ek40")
 
-[node name="FullAmmoTextureRect5" type="TextureRect" parent="MarginContainer/HBoxContainer/AmmoTextureRect5" unique_id=1590263822]
+[node name="FullAmmoTextureRect5" type="TextureRect" parent="MarginContainer/HBoxContainer/AmmoTextureRect9" unique_id=1506082972]
 layout_mode = 0
-offset_right = 24.0
-offset_bottom = 50.0
-texture = ExtResource("3_vopia")
+offset_right = 19.0
+offset_bottom = 43.0
+texture = ExtResource("3_1ek40")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=349170978]
 layout_mode = 2

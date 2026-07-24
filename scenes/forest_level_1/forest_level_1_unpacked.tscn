@@ -35,13 +35,14 @@ outlines = Array[PackedVector2Array]([PackedVector2Array(121, 112, 116, 2881, 39
 source_geometry_mode = 2
 agent_radius = 5.0
 
-[node name="ForestLevel1Unpacked" type="Node2D" unique_id=1142864095 node_paths=PackedStringArray("player_spawn")]
+[node name="ForestLevel1Unpacked" type="Node2D" unique_id=1142864095 node_paths=PackedStringArray("player_spawn") groups=["level"]]
 y_sort_enabled = true
 script = ExtResource("1_xbp3q")
 player_spawn = NodePath("PlayerSpawn")
 
 [node name="BackgroundColorRect" type="ColorRect" parent="." unique_id=1455197005]
 z_index = -5
+y_sort_enabled = true
 offset_right = 4000.0
 offset_bottom = 3000.0
 mouse_filter = 1
@@ -49,37 +50,57 @@ color = Color(0.33030212, 0.42681435, 0.20967513, 1)
 metadata/_edit_use_anchors_ = true
 
 [node name="PlayerSpawn" type="Marker2D" parent="." unique_id=1811176458]
+y_sort_enabled = true
 position = Vector2(1988, 1471)
 
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=489686162]
+y_sort_enabled = true
 navigation_polygon = SubResource("NavigationPolygon_4q57w")
 
-[node name="RabbitSpawnerArea2D" parent="." unique_id=1159441585 instance=ExtResource("24_7ebbt")]
+[node name="RabbitSpawnerArea2D" parent="." unique_id=1159441585 node_paths=PackedStringArray("parent_level") instance=ExtResource("24_7ebbt")]
+y_sort_enabled = true
 position = Vector2(717, 2422)
+parent_level = NodePath("..")
 
-[node name="RabbitSpawnerArea2D2" parent="." unique_id=388689272 instance=ExtResource("24_7ebbt")]
+[node name="RabbitSpawnerArea2D2" parent="." unique_id=388689272 node_paths=PackedStringArray("parent_level") instance=ExtResource("24_7ebbt")]
+y_sort_enabled = true
 position = Vector2(2162, 2047)
+parent_level = NodePath("..")
 
-[node name="RabbitSpawnerArea2D3" parent="." unique_id=419941161 instance=ExtResource("24_7ebbt")]
+[node name="RabbitSpawnerArea2D3" parent="." unique_id=419941161 node_paths=PackedStringArray("parent_level") instance=ExtResource("24_7ebbt")]
+y_sort_enabled = true
 position = Vector2(3199, 2280)
+parent_level = NodePath("..")
 
-[node name="RabbitSpawnerArea2D4" parent="." unique_id=84248746 instance=ExtResource("24_7ebbt")]
+[node name="RabbitSpawnerArea2D4" parent="." unique_id=84248746 node_paths=PackedStringArray("parent_level") instance=ExtResource("24_7ebbt")]
+y_sort_enabled = true
 position = Vector2(3030, 1125)
+parent_level = NodePath("..")
 
-[node name="RabbitSpawnerArea2D5" parent="." unique_id=1357290546 instance=ExtResource("24_7ebbt")]
+[node name="RabbitSpawnerArea2D5" parent="." unique_id=1357290546 node_paths=PackedStringArray("parent_level") instance=ExtResource("24_7ebbt")]
+y_sort_enabled = true
 position = Vector2(1464, 1394)
+parent_level = NodePath("..")
 
-[node name="RabbitSpawnerArea2D6" parent="." unique_id=596025590 instance=ExtResource("24_7ebbt")]
+[node name="RabbitSpawnerArea2D6" parent="." unique_id=596025590 node_paths=PackedStringArray("parent_level") instance=ExtResource("24_7ebbt")]
+y_sort_enabled = true
 position = Vector2(1840, 874)
+parent_level = NodePath("..")
 
-[node name="RabbitSpawnerArea2D7" parent="." unique_id=2001266779 instance=ExtResource("24_7ebbt")]
+[node name="RabbitSpawnerArea2D7" parent="." unique_id=2001266779 node_paths=PackedStringArray("parent_level") instance=ExtResource("24_7ebbt")]
+y_sort_enabled = true
 position = Vector2(3630, 273)
+parent_level = NodePath("..")
 
-[node name="RabbitSpawnerArea2D8" parent="." unique_id=1560288690 instance=ExtResource("24_7ebbt")]
+[node name="RabbitSpawnerArea2D8" parent="." unique_id=1560288690 node_paths=PackedStringArray("parent_level") instance=ExtResource("24_7ebbt")]
+y_sort_enabled = true
 position = Vector2(539, 394)
+parent_level = NodePath("..")
 
-[node name="RabbitSpawnerArea2D9" parent="." unique_id=6554665 instance=ExtResource("24_7ebbt")]
+[node name="RabbitSpawnerArea2D9" parent="." unique_id=6554665 node_paths=PackedStringArray("parent_level") instance=ExtResource("24_7ebbt")]
+y_sort_enabled = true
 position = Vector2(539, 394)
+parent_level = NodePath("..")
 
 [node name="ScatterOutput" type="Marker2D" parent="." unique_id=252300079]
 y_sort_enabled = true
@@ -23866,6 +23887,7 @@ position = Vector2(75.88312, 14.778362)
 position = Vector2(19.37236, -4.2169476)
 
 [node name="ScatterOutput25" type="Marker2D" parent="." unique_id=1459916935]
+y_sort_enabled = true
 
 [node name="Node2D2" type="Node2D" parent="ScatterOutput25" unique_id=409574981]
 y_sort_enabled = true
@@ -24379,6 +24401,7 @@ rotation = 1.5707964
 position = Vector2(50, 0)
 
 [node name="ScatterOutput26" type="Marker2D" parent="." unique_id=1625118696]
+y_sort_enabled = true
 
 [node name="Node2D" type="Node2D" parent="ScatterOutput26" unique_id=579512390]
 y_sort_enabled = true
@@ -24738,6 +24761,7 @@ position = Vector2(362.6256, 1642.087)
 position = Vector2(3241.6611, 397.9746)
 
 [node name="ScatterOutput27" type="Marker2D" parent="." unique_id=1984689550]
+y_sort_enabled = true
 
 [node name="Node2D" type="Node2D" parent="ScatterOutput27" unique_id=340029653]
 y_sort_enabled = true

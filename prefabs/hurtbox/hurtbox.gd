@@ -1,5 +1,7 @@
 class_name HurtBox extends Area2D
 
+const BLOOD_PARTICLES = preload("uid://cgcnorbgropwi")
+
 @export var collider: CollisionShape2D
 @export var health_comp: HealthComponent
 
@@ -16,6 +18,14 @@ func _on_area_entered(hitbox: HitBox):
 func take_damage(damage):
 	if health_comp.has_method("take_damage"):
 		health_comp.take_damage(damage)
+		
+		spawn_blood()
+
+func spawn_blood():
+	var particles = BLOOD_PARTICLES.instantiate() as BloodParticles
+	particles.global_position = global_position
+	particles.emitting = true
+	add_child(particles)
 
 func disable_collider():
 	collider_disabled = true

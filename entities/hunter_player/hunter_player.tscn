@@ -6,9 +6,36 @@
 [ext_resource type="Script" uid="uid://b85c0p1eu1w6e" path="res://prefabs/components/sprint_component.gd" id="5_xlabh"]
 [ext_resource type="PackedScene" uid="uid://h2kfva1m6a8x" path="res://prefabs/gun/gun.tscn" id="6_spe4g"]
 [ext_resource type="Script" uid="uid://crnmvl7lg5vtq" path="res://prefabs/components/detection_component.gd" id="6_v383d"]
+[ext_resource type="Texture2D" uid="uid://cch74frjxihh5" path="res://assets/temp_player/E/player_E_0.png" id="7_lnywi"]
+[ext_resource type="Texture2D" uid="uid://d3s1mp8e75usq" path="res://assets/temp_player/E/player_E_2.png" id="8_rrf0y"]
 [ext_resource type="Script" uid="uid://dxjxkfeitlvlr" path="res://entities/hunter_player/player_camera.gd" id="8_yigj4"]
 [ext_resource type="Script" uid="uid://bm4of1ns8ghbl" path="res://prefabs/components/movement_component.gd" id="26_04wo0"]
 [ext_resource type="Script" uid="uid://bta2xyal6l54p" path="res://prefabs/components/player_input_component.gd" id="27_n7pib"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xtfv0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_edvyg")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_lnywi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_edvyg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_rrf0y")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0vjgl"]
 radius = 2.0
@@ -17,7 +44,7 @@ height = 6.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_yigj4"]
 radius = 20.0
 
-[node name="HunterPlayer" type="CharacterBody2D" unique_id=252903619 node_paths=PackedStringArray("player_input", "move_comp", "sprint_comp", "gun_comp", "detection_comp", "camera")]
+[node name="HunterPlayer" type="CharacterBody2D" unique_id=252903619 node_paths=PackedStringArray("player_input", "move_comp", "sprint_comp", "gun_comp", "detection_comp", "anim_sprite", "camera")]
 y_sort_enabled = true
 collision_layer = 3
 collision_mask = 62
@@ -27,6 +54,7 @@ move_comp = NodePath("Components/MovementComponent")
 sprint_comp = NodePath("Components/SprintComponent")
 gun_comp = NodePath("Components/GunComponent")
 detection_comp = NodePath("DetectionComponent")
+anim_sprite = NodePath("AnimatedSprite2D")
 camera = NodePath("PlayerCamera")
 
 [node name="Components" type="Node" parent="." unique_id=344383371]
@@ -51,9 +79,10 @@ script = ExtResource("4_q5hoy")
 gun = NodePath("../../Gun")
 gun_pivot = NodePath("../../GunPivot")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=254413019]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2009076832]
 position = Vector2(0, -8)
-texture = ExtResource("1_edvyg")
+sprite_frames = SubResource("SpriteFrames_xtfv0")
+animation = &"walk"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1382958061]
 position = Vector2(0, -2)
@@ -62,6 +91,7 @@ shape = SubResource("CapsuleShape2D_0vjgl")
 
 [node name="Gun" parent="." unique_id=1719242307 instance=ExtResource("6_spe4g")]
 position = Vector2(0, -5)
+gun_hold_distance = 3.0
 
 [node name="GunPivot" type="Marker2D" parent="." unique_id=620920321]
 position = Vector2(0, -5)

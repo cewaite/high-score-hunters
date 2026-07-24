@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://cgcnorbgropwi"]
+
+[ext_resource type="Script" uid="uid://u6nm7wekaf8f" path="res://prefabs/particles/blood_particles/blood_particles.gd" id="1_q8gdn"]
+
+[sub_resource type="Curve" id="Curve_7c84d"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.4966216, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.02491486), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_wvm7u"]
+curve = SubResource("Curve_7c84d")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_7c84d"]
+lifetime_randomness = 0.45
+particle_flag_disable_z = true
+inherit_velocity_ratio = 0.295
+spread = 180.0
+initial_velocity_min = 40.0
+initial_velocity_max = 80.0
+gravity = Vector3(0, 0, 0)
+scale_min = 2.0
+scale_max = 4.0
+scale_curve = SubResource("CurveTexture_wvm7u")
+color = Color(0.90134245, 0.09865319, 0.093021326, 1)
+
+[node name="BloodParticles" type="GPUParticles2D" unique_id=1377725523]
+emitting = false
+amount = 30
+lifetime = 0.45
+one_shot = true
+explosiveness = 1.0
+trail_lifetime = 1.0
+process_material = SubResource("ParticleProcessMaterial_7c84d")
+script = ExtResource("1_q8gdn")
+
+[node name="Timer" type="Timer" parent="." unique_id=606075143]
+wait_time = 0.5
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
