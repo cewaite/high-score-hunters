@@ -21,8 +21,8 @@ SignalController="*uid://cr8vvy8wwsykm"
 
 [display]
 
-window/size/viewport_width=640
-window/size/viewport_height=360
+window/size/viewport_width=1280
+window/size/viewport_height=720
 window/stretch/mode="canvas_items"
 window/stretch/scale_mode="integer"
 mouse_cursor/custom_image="uid://dmescc5dl8dr4"

@@ -6,6 +6,7 @@ signal ammo_changed(cur_ammo)
 const EXPLOSION_PARTICLES = preload("uid://dh5nnsrxyiplx")
 @export var shoot_particles: CPUParticles2D
 @export var vapor_line: Line2D
+@export var shot_sfx: AudioStreamPlayer
 
 @export var sprite: Sprite2D
 @export var gun_hold_distance: float = 0.0
@@ -26,6 +27,7 @@ func _ready():
 	curr_ammo = max_ammo
 
 func shoot(mouse_pos: Vector2):
+	shot_sfx.play(0.1)
 	shoot_particles.emitting = true
 
 	var hit_position = trigger_ray()
