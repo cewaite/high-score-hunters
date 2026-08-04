@@ -4,6 +4,7 @@ class_name Track extends Node2D
 @export var fade_time: float = 5.0
 
 
+
 func _ready()-> void:
 	var tween = create_tween()
 	tween.set_trans(Tween.TRANS_QUAD)

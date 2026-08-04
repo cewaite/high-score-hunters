@@ -3,14 +3,12 @@
 [ext_resource type="Script" uid="uid://d3gu21vmadudk" path="res://entities/objects/ammo_drop/ammo_drop.gd" id="1_6815y"]
 [ext_resource type="Texture2D" uid="uid://dnjafe7wjb0rg" path="res://assets/revolversss.png" id="1_uvr27"]
 [ext_resource type="PackedScene" uid="uid://c7r43hd4oc33p" path="res://prefabs/particles/fire_particles.tscn" id="3_47p2r"]
-[ext_resource type="AudioStream" uid="uid://dcwbqkwq80rhi" path="res://assets/sfx/freesound_community-revolver-spin-96947.wav" id="4_iji77"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_uvr27"]
 radius = 11.0
 
-[node name="AmmoDrop" type="Node2D" unique_id=847885493 node_paths=PackedStringArray("sfx")]
+[node name="AmmoDrop" type="Node2D" unique_id=847885493]
 script = ExtResource("1_6815y")
-sfx = NodePath("AudioStreamPlayer")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2123549276]
 scale = Vector2(1.2, 1.2)
@@ -27,10 +25,5 @@ shape = SubResource("CircleShape2D_uvr27")
 
 [node name="FireParticles" parent="." unique_id=290320347 instance=ExtResource("3_47p2r")]
 position = Vector2(10, -2)
-
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=17250605]
-stream = ExtResource("4_iji77")
-volume_db = -4.0
-pitch_scale = 1.65
 
 [connection signal="body_entered" from="PickpArea2D" to="." method="_on_pickp_area_2d_body_entered"]

@@ -7,6 +7,7 @@ const EXPLOSION_PARTICLES = preload("uid://dh5nnsrxyiplx")
 @export var shoot_particles: CPUParticles2D
 @export var vapor_line: Line2D
 @export var shot_sfx: AudioStreamPlayer
+@export var reload_sfx: AudioStreamPlayer
 
 @export var sprite: Sprite2D
 @export var gun_hold_distance: float = 0.0
@@ -63,6 +64,7 @@ func can_shoot() -> bool:
 	return curr_ammo > 0 and fire_timer.time_left <= 0.0
 
 func reload(amount: int) -> int:
+	reload_sfx.play()
 	var space_left = max_ammo - curr_ammo
 	var ammo_loaded = min(amount, space_left)
 	curr_ammo += ammo_loaded

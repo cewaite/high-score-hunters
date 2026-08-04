@@ -191,7 +191,7 @@ animation = &"die"
 [node name="HealthComponent" type="Node" parent="Components" unique_id=654058201 node_paths=PackedStringArray("parent")]
 script = ExtResource("2_q68vn")
 parent = NodePath("../..")
-max_health = 3
+max_health = 2
 metadata/_custom_type_script = "uid://c67oq8r3f3v1j"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1688246156]

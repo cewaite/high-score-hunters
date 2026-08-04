@@ -22,14 +22,16 @@ func _process(delta: float) -> void:
 		if curr_screen == player_ui:
 			player_ui.hide()
 			curr_screen = pause_menu
-			captured_time_scale = Engine.time_scale
-			Engine.time_scale = 0.0
+			#captured_time_scale = Engine.time_scale
+			#Engine.time_scale = 0.0
+			get_tree().paused = true
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 			pause_menu.show()
 		elif curr_screen == pause_menu:
 			curr_screen = player_ui
 			player_ui.show()
-			Engine.time_scale = captured_time_scale
+			#Engine.time_scale = captured_time_scale
+			get_tree().paused = false
 			Input.mouse_mode = Input.MOUSE_MODE_CONFINED
 			pause_menu.hide()
 

@@ -6,6 +6,10 @@ enum ANIMAL_STATE {
 	FLEE
 }
 
+const FULL_AI_DISTANCE := 800.0
+const AI_UPDATE_INTERVAL := 0.25
+
+var ai_timer := 0.0
 
 @export var score: int = 200
 
@@ -50,15 +54,32 @@ var flee_time_remaining := 0.0
 var flee_target: Node2D
 var detected_player: Node2D = null
 
+var game_manager: GameManager
 
 
 func _ready():
-
+	game_manager = get_tree().get_first_node_in_group("game_manager")
 	enter_idle()
 
 
 
+
 func _physics_process(delta):
+
+	if curr_state != ANIMAL_STATE.FLEE and game_manager and game_manager.player:
+
+		var dist_sq := global_position.distance_squared_to(
+			game_manager.player.global_position
+		)
+
+		if dist_sq > FULL_AI_DISTANCE * FULL_AI_DISTANCE:
+
+			ai_timer -= delta
+
+			if ai_timer > 0:
+				return
+
+			ai_timer = AI_UPDATE_INTERVAL
 
 	match curr_state:
 
@@ -70,9 +91,6 @@ func _physics_process(delta):
 
 		ANIMAL_STATE.FLEE:
 			handle_flee(delta)
-
-
-
 
 
 #-------------------------------------------------
@@ -293,7 +311,4 @@ func die():
 
 	SignalController.animal_death.emit(score)
 
-	if animation_comp:
-		animation_comp.play_death()
-	else:
-		queue_free()
+	queue_free()

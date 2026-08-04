@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://bajr7b11kd2yt" path="res://scenes/ui/ui_manager/ui_manager.tscn" id="2_j3sgn"]
 [ext_resource type="AudioStream" uid="uid://ddiomjy15cfe8" path="res://assets/sfx/HSH.mp3" id="3_q5eha"]
 
-[node name="GameManager" type="Node2D" unique_id=2139162432 node_paths=PackedStringArray("ui", "main_menu_camera", "daylight_timer")]
+[node name="GameManager" type="Node2D" unique_id=2139162432 node_paths=PackedStringArray("ui", "main_menu_camera", "daylight_timer") groups=["game_manager"]]
 y_sort_enabled = true
 script = ExtResource("1_e8pdb")
 ui = NodePath("UIManager")

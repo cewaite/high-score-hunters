@@ -6,6 +6,11 @@ enum ANIMAL_STATE {
 	FLEE
 }
 
+const FULL_AI_DISTANCE := 800.0
+const AI_UPDATE_INTERVAL := 0.25
+
+var ai_timer := 0.0
+
 @export var score: int = 50
 
 @export var track_comp: TrackComponent
@@ -39,14 +44,31 @@ var flee_target: Node2D
 
 var detected_player: Node2D = null
 
+var game_manager: GameManager
 
 
 func _ready():
+	game_manager = get_tree().get_first_node_in_group("game_manager")
 	enter_idle()
 
 
 
 func _physics_process(delta):
+
+	if curr_state != ANIMAL_STATE.FLEE and game_manager and game_manager.player:
+
+		var dist_sq := global_position.distance_squared_to(
+			game_manager.player.global_position
+		)
+
+		if dist_sq > FULL_AI_DISTANCE * FULL_AI_DISTANCE:
+
+			ai_timer -= delta
+
+			if ai_timer > 0:
+				return
+
+			ai_timer = AI_UPDATE_INTERVAL
 
 	match curr_state:
 
@@ -58,7 +80,6 @@ func _physics_process(delta):
 
 		ANIMAL_STATE.FLEE:
 			handle_flee(delta)
-
 
 
 #-------------------------------------------------
@@ -81,9 +102,13 @@ func handle_idle(delta):
 
 	state_timer -= delta
 
-	if state_timer <= 0:
-		enter_wander()
+	# Check if player appears while idle
+	var player = is_player_still_detected()
 
+	if player:
+		enter_flee(player)
+	elif state_timer <= 0:
+		enter_wander()
 
 
 func enter_wander():
@@ -97,11 +122,17 @@ func enter_wander():
 
 func handle_wander(delta):
 
+	var player = is_player_still_detected()
+
+	if player:
+		enter_flee(player)
+		return
+
+
 	navigate(delta)
 
 	if nav2d.is_navigation_finished():
 		enter_idle()
-
 
 
 func enter_flee(player: Node2D):
@@ -152,7 +183,20 @@ func pick_next_flee_destination():
 
 func handle_flee(delta):
 
-	flee_time_remaining -= delta
+	var player = is_player_still_detected()
+
+	if player:
+		detected_player = player
+		flee_target = player
+
+		# Stay frightened while the player is nearby.
+		flee_time_remaining = randf_range(
+			flee_timer_min,
+			flee_timer_max
+		)
+	else:
+		detected_player = null
+		flee_time_remaining -= delta
 
 	navigate(delta)
 
@@ -160,23 +204,19 @@ func handle_flee(delta):
 
 		flee_distance_remaining -= flee_segment_length
 
+		if flee_distance_remaining <= 0:
 
-		if flee_distance_remaining <= 0 or flee_time_remaining <= 0:
-
-			if detected_player and flee_time_remaining > 0:
-
-				flee_target = detected_player
+			if detected_player:
 				flee_distance_remaining = flee_total_distance
-
 				pick_next_flee_destination()
-
-			else:
+			elif flee_time_remaining <= 0:
 				enter_idle()
-
+			else:
+				flee_distance_remaining = flee_total_distance
+				pick_next_flee_destination()
 
 		else:
 			pick_next_flee_destination()
-
 
 
 #-------------------------------------------------
@@ -199,6 +239,13 @@ func navigate(delta):
 #-------------------------------------------------
 # DESTINATION SELECTION
 #-------------------------------------------------
+
+func is_player_still_detected() -> Node2D:
+	for area in hearing_area.get_overlapping_areas():
+		if area is DetectionComponent:
+			return area.parent
+	return null
+
 
 func pick_new_destination():
 
@@ -282,7 +329,4 @@ func die():
 
 	SignalController.animal_death.emit(score)
 
-	if animation_comp:
-		await animation_comp.play_death()
-	
 	queue_free()

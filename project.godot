@@ -21,18 +21,19 @@ SignalController="*uid://cr8vvy8wwsykm"
 
 [display]
 
-window/size/viewport_width=1280
-window/size/viewport_height=720
+window/size/viewport_width=640
+window/size/viewport_height=360
 window/stretch/mode="canvas_items"
 window/stretch/scale_mode="integer"
 mouse_cursor/custom_image="uid://dmescc5dl8dr4"
-mouse_cursor/custom_image_hotspot=Vector2(0, 25)
+mouse_cursor/custom_image_hotspot=Vector2(30, 30)
 
 [global_group]
 
 navigation_polygon_source_geometry_group=""
 bush=""
 level="Level group"
+game_manager="GameManager for accessing player instance"
 
 [input]
 
